@@ -9,6 +9,7 @@ from rdflib import Graph, Namespace, RDF, RDFS, OWL, XSD, URIRef, BNode
 from rdflib.compare import isomorphic
 import pyshacl
 from pyshacl.helper.sparql_query_helper import SPARQLQueryHelper
+import services.rdflib_threadsafe  # noqa: F401  (locks rdflib's SPARQL parser, which is not thread-safe)
 
 from core.config import settings
 from services.local_llm_service import LocalLLMService, KisteConnectionError
