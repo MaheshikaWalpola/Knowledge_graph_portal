@@ -1,12 +1,14 @@
 import os
 import threading
+import time
+from contextlib import contextmanager
 import io
 import json
 import re
 import datetime
 from xml.sax.saxutils import escape as _xml_escape
 from typing import List, Dict, Any, Optional
-from rdflib import Graph, Namespace, RDF, URIRef
+from rdflib import Graph, Namespace, RDF, RDFS, URIRef
 from pyshacl import validate
 
 from services.local_llm_service import LocalLLMService
@@ -122,25 +124,32 @@ def _query_timeout_sec() -> float:
         return 600.0
 
 
-def _call_with_timeout(fn, seconds: float):
-    """Runs fn() in a daemon thread. Returns (value, timed_out). rdflib cannot be interrupted, so on timeout the
-    thread is abandoned and keeps running in the background until the query finishes on its own."""
-    box = {}
+class QueryTimeout(Exception):
+    """A SPARQL query exceeded its deadline and was stopped."""
 
-    def run():
-        try:
-            box["value"] = fn()
-        except BaseException as e:  # noqa: BLE001 - re-raised in the caller's thread
-            box["error"] = e
 
-    t = threading.Thread(target=run, daemon=True)
-    t.start()
-    t.join(seconds)
-    if t.is_alive():
-        return None, True
-    if "error" in box:
-        raise box["error"]
-    return box.get("value"), False
+@contextmanager
+def _query_deadline(graph: Graph, seconds: float):
+    """Stops any rdflib query on `graph` once `seconds` have passed. Every step of rdflib's pure-Python
+    evaluation (triple patterns, property paths, EXISTS) fetches through graph.triples, so a check there raises
+    QueryTimeout inside the evaluation and the query really ends, instead of running on in a background thread
+    and slowing down everything after it."""
+    original = graph.triples
+    deadline = time.monotonic() + seconds
+
+    def triples(pattern, *args, **kwargs):
+        if time.monotonic() > deadline:
+            raise QueryTimeout(f"query exceeded {int(seconds)} s")
+        return original(pattern, *args, **kwargs)
+
+    graph.triples = triples          # instance attribute shadows the method for this graph only
+    try:
+        yield
+    finally:
+        del graph.triples
+
+
+_SH = Namespace("http://www.w3.org/ns/shacl#")
 
 
 def _max_parallel_ai_calls() -> int:
@@ -818,7 +827,8 @@ class ValidationService:
             print(f"Generation log write (repair) failed for rule '{rule[:50]}': {log_err}")
             return None
 
-    def validate_rdf_stream(self, data_ttl: str, shapes_ttl: str, schema_ttl: Optional[str] = None, verification_metadata: Optional[Dict[str, Any]] = None):
+    def validate_rdf_stream(self, data_ttl: str, shapes_ttl: str, schema_ttl: Optional[str] = None,
+                            verification_metadata: Optional[Dict[str, Any]] = None):
         """
         Generator that yields JSON progress events for SSE streaming.
         Each yield is a dict that will be JSON-serialized.
@@ -856,62 +866,10 @@ class ValidationService:
         num_shapes = len(shape_nodes_set)
         yield {"step": "shapes_parsed", "message": f"Validation rules loaded successfully ({num_shapes} rules found)"}
 
-        # Step 2: Parse data graph
-        yield {"step": "parsing_data", "message": "Parsing instance data graph..."}
-        try:
-            g_data = Graph()
-            g_data.parse(data=data_ttl, format="turtle")
-        except Exception as e:
-            yield {"step": "error", "message": f"Failed to parse instance data: {str(e)[:200]}", "error": True}
+        loaded = yield from self._load_combined_graph(data_ttl, schema_ttl)
+        if loaded is None:
             return
-        yield {"step": "data_parsed", "message": f"Data graph loaded ({len(g_data)} triples)"}
-
-        # Step 3: Parse and merge schema
-        g_combined = g_data
-        if schema_ttl:
-            yield {"step": "parsing_schema", "message": "Parsing and merging schema graph..."}
-            try:
-                g_schema = Graph()
-                g_schema.parse(data=schema_ttl, format="turtle")
-                g_combined = g_data + g_schema
-            except Exception as e:
-                yield {"step": "error", "message": f"Failed to parse schema: {str(e)[:200]}", "error": True}
-                return
-            yield {"step": "schema_merged", "message": f"Schema merged ({len(g_combined)} total triples)"}
-
-        # Step 4a: Pre-materialize rdfs:subClassOf transitive closure
-        yield {"step": "materializing", "message": "Pre-materializing class hierarchy for query performance..."}
-        try:
-            RDFS_NS = Namespace("http://www.w3.org/2000/01/rdf-schema#")
-            parents = {}
-            for s, _, o in g_combined.triples((None, RDFS_NS.subClassOf, None)):
-                s_str, o_str = str(s), str(o)
-                if s_str not in parents:
-                    parents[s_str] = set()
-                parents[s_str].add(o_str)
-            changed = True
-            while changed:
-                changed = False
-                for cls in list(parents):
-                    new_ancestors = set()
-                    for p in list(parents[cls]):
-                        if p in parents:
-                            new_ancestors |= parents[p]
-                    before = len(parents[cls])
-                    parents[cls] |= new_ancestors
-                    if len(parents[cls]) > before:
-                        changed = True
-            mat_count = 0
-            for cls, ancestors in parents.items():
-                cls_ref = URIRef(cls)
-                for ancestor in ancestors:
-                    anc_ref = URIRef(ancestor)
-                    if (cls_ref, RDFS_NS.subClassOf, anc_ref) not in g_combined:
-                        g_combined.add((cls_ref, RDFS_NS.subClassOf, anc_ref))
-                        mat_count += 1
-            yield {"step": "materialized", "message": f"Class hierarchy materialized (+{mat_count} transitive triples)"}
-        except Exception as e:
-            yield {"step": "materialized", "message": f"Materialization skipped: {str(e)[:100]}"}
+        g_data, g_combined = loaded
 
         # Step 4b: Bulk-evaluate sh:sparql constraints
         yield {"step": "sparql_bulk", "message": "Bulk-evaluating query-based constraints..."}
@@ -969,7 +927,12 @@ class ValidationService:
                 try:
                     import time as _t
                     t0 = _t.time()
-                    results, timed_out = _call_with_timeout(lambda: list(g_combined.query(full_query)), query_timeout)
+                    try:
+                        with _query_deadline(g_combined, query_timeout):
+                            results = list(g_combined.query(full_query))
+                        timed_out = False
+                    except QueryTimeout:
+                        timed_out = True
                     t1 = round(_t.time() - t0, 2)
                     if timed_out:
                         not_evaluated[shape_str] = (
@@ -1025,12 +988,100 @@ class ValidationService:
             g_shapes_stripped.add((s, p, o))
 
         # Step 4c: Run property-based validation
+        checked = yield from self._run_pyshacl(g_combined, g_shapes_stripped)
+        if checked is None:
+            return
+        conforms, results_graph = checked
+        if bulk_violations:
+            conforms = False
+
+        # Step 5: Collect results
+        yield {"step": "collecting", "message": "Collecting validation results..."}
+        violations, violated_shapes, shape_failed_nodes = self._pyshacl_violations(results_graph, g_shapes, shape_nodes_set)
+        violations.extend(bulk_violations)
+        violated_shapes |= bulk_violated_shapes
+        for shape_str, nodes in bulk_shape_failed_nodes.items():
+            if shape_str not in shape_failed_nodes:
+                shape_failed_nodes[shape_str] = set()
+            shape_failed_nodes[shape_str] |= nodes
+
+        def focus_count(target_cls) -> int:
+            return len(set(g_combined.subjects(RDF.type, target_cls)))
+
+        yield from self._emit_report(g_shapes, shape_nodes_set, violations, violated_shapes, shape_failed_nodes,
+                                     not_evaluated, focus_count, len(g_data), conforms, v_map)
+
+    def _load_combined_graph(self, data_ttl: Optional[str], schema_ttl: Optional[str]):
+        """Parses the data (and schema) into rdflib and materialises the subclass closure. Yields progress
+        events; returns (g_data, g_combined), or None after yielding an error event."""
+        # Step 2: Parse data graph
+        yield {"step": "parsing_data", "message": "Parsing instance data graph..."}
+        try:
+            g_data = Graph()
+            g_data.parse(data=data_ttl, format="turtle")
+        except Exception as e:
+            yield {"step": "error", "message": f"Failed to parse instance data: {str(e)[:200]}", "error": True}
+            return None
+        yield {"step": "data_parsed", "message": f"Data graph loaded ({len(g_data)} triples)"}
+
+        # Step 3: Parse and merge schema
+        g_combined = g_data
+        if schema_ttl:
+            yield {"step": "parsing_schema", "message": "Parsing and merging schema graph..."}
+            try:
+                g_schema = Graph()
+                g_schema.parse(data=schema_ttl, format="turtle")
+                g_combined = g_data + g_schema
+            except Exception as e:
+                yield {"step": "error", "message": f"Failed to parse schema: {str(e)[:200]}", "error": True}
+                return None
+            yield {"step": "schema_merged", "message": f"Schema merged ({len(g_combined)} total triples)"}
+
+        # Step 4a: Pre-materialize rdfs:subClassOf transitive closure
+        yield {"step": "materializing", "message": "Pre-materializing class hierarchy for query performance..."}
+        try:
+            RDFS_NS = Namespace("http://www.w3.org/2000/01/rdf-schema#")
+            parents = {}
+            for s, _, o in g_combined.triples((None, RDFS_NS.subClassOf, None)):
+                s_str, o_str = str(s), str(o)
+                if s_str not in parents:
+                    parents[s_str] = set()
+                parents[s_str].add(o_str)
+            changed = True
+            while changed:
+                changed = False
+                for cls in list(parents):
+                    new_ancestors = set()
+                    for p in list(parents[cls]):
+                        if p in parents:
+                            new_ancestors |= parents[p]
+                    before = len(parents[cls])
+                    parents[cls] |= new_ancestors
+                    if len(parents[cls]) > before:
+                        changed = True
+            mat_count = 0
+            for cls, ancestors in parents.items():
+                cls_ref = URIRef(cls)
+                for ancestor in ancestors:
+                    anc_ref = URIRef(ancestor)
+                    if (cls_ref, RDFS_NS.subClassOf, anc_ref) not in g_combined:
+                        g_combined.add((cls_ref, RDFS_NS.subClassOf, anc_ref))
+                        mat_count += 1
+            yield {"step": "materialized", "message": f"Class hierarchy materialized (+{mat_count} transitive triples)"}
+        except Exception as e:
+            yield {"step": "materialized", "message": f"Materialization skipped: {str(e)[:100]}"}
+
+        return g_data, g_combined
+
+    def _run_pyshacl(self, g_combined: Graph, g_shapes_subset: Graph):
+        """Runs pySHACL. Yields progress events; returns (conforms, results_graph), or None after an error event."""
+        import time
         yield {"step": "validating", "message": f"Checking rules against data ({len(g_combined)} triples)..."}
         try:
             start_time = time.time()
-            conforms, results_graph, results_text = validate(
+            conforms, results_graph, _ = validate(
                 g_combined,
-                shacl_graph=g_shapes_stripped,
+                shacl_graph=g_shapes_subset,
                 inference="none",
                 advanced=False,
                 serialize_results_format="turtle"
@@ -1038,20 +1089,17 @@ class ValidationService:
             elapsed = round(time.time() - start_time, 1)
         except Exception as e:
             yield {"step": "error", "message": f"Validation engine error: {str(e)[:200]}", "error": True}
-            return
+            return None
         if not isinstance(results_graph, Graph):
             # pySHACL returns its ValidationFailure object instead of a graph when it refuses the shapes
             yield {"step": "error", "message": f"Validation engine rejected the rules: {str(results_graph)[:200]}", "error": True}
-            return
-
-        if bulk_violations:
-            conforms = False
-
+            return None
         yield {"step": "validation_done", "message": f"Data check completed in {elapsed}s"}
+        return conforms, results_graph
 
-        # Step 5: Collect results
-        yield {"step": "collecting", "message": "Collecting validation results..."}
-
+    def _pyshacl_violations(self, results_graph: Graph, g_shapes: Graph, shape_nodes_set):
+        """pySHACL's validation results as violation dicts, attributed to the top-level shape."""
+        SH = _SH
         violations = []
         violated_shapes = set()
         shape_failed_nodes = {}
@@ -1097,13 +1145,12 @@ class ValidationService:
                 "value": str(val) if val is not None else ""
             })
 
-        violations.extend(bulk_violations)
-        violated_shapes |= bulk_violated_shapes
-        for shape_str, nodes in bulk_shape_failed_nodes.items():
-            if shape_str not in shape_failed_nodes:
-                shape_failed_nodes[shape_str] = set()
-            shape_failed_nodes[shape_str] |= nodes
+        return violations, violated_shapes, shape_failed_nodes
 
+    def _emit_report(self, g_shapes: Graph, shape_nodes_set, violations, violated_shapes, shape_failed_nodes,
+                     not_evaluated, focus_count, total_triples: int, conforms: bool, v_map):
+        """Builds the per-rule table, the summary and the gate decision, and yields the final report event."""
+        SH = _SH
         all_shapes = []
         for shape_node in shape_nodes_set:
             label = g_shapes.value(shape_node, RDFS.label)
@@ -1126,7 +1173,7 @@ class ValidationService:
             # Focus nodes count for suspicion calculation
             total_focus_nodes = 0
             if target_cls:
-                total_focus_nodes = len(set(g_combined.subjects(RDF.type, target_cls)))
+                total_focus_nodes = focus_count(target_cls)
             if total_focus_nodes == 0 and failed_items_count > 0:
                 total_focus_nodes = failed_items_count
 
@@ -1271,7 +1318,7 @@ class ValidationService:
             "message": "Done",
             "report": {
                 "conforms": conforms,
-                "total_triples": len(g_data),
+                "total_triples": total_triples,
                 "total_violations": len(violations),
                 "total_questions": total_questions,
                 "passed_questions": passed_questions,
@@ -1300,7 +1347,8 @@ class ValidationService:
             }
         }
 
-    def validate_rdf(self, data_ttl: str, shapes_ttl: str, schema_ttl: Optional[str] = None, verification_metadata: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    def validate_rdf(self, data_ttl: str, shapes_ttl: str, schema_ttl: Optional[str] = None,
+                     verification_metadata: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """
         Non-streaming wrapper: runs the full validation and returns the report dict.
         """

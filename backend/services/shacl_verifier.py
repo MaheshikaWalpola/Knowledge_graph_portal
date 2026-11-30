@@ -115,6 +115,11 @@ SHAPE_STRUCTURE_GUIDE = (
     "       ?param <http://www.w3.org/2000/01/rdf-schema#subClassOf>* ?cls .\n"
     "       FILTER (?cls IN (<...#Pressure>, <...#Velocity>))\n"
     "   Use FILTER NOT EXISTS { ... } where you would have used MINUS.\n"
+    "D. KEEP QUERIES CHEAP: the data has tens of thousands of observations. Start from $this and a specific "
+    "predicate (never `$this a ?anyType` or `$this ?p ?o`). Never compare $this with every other instance of its "
+    "class: a rule that compares two observations must join them through something they share (the same step, "
+    "wafer or lot), otherwise it is quadratic and will time out. Prefer one property path "
+    "(`<rdf:type>?/<rdfs:subClassOf>* <Class>`) over a UNION of two.\n"
 )
 
 
