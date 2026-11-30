@@ -9,11 +9,14 @@ Unit tests for the query-based (sh:sparql) part of validation:
 
 import time
 import unittest
+from contextlib import contextmanager
 from unittest.mock import patch
 
 from pyshacl.errors import ValidationFailure
 
-from services.validation_service import ValidationService, _call_with_timeout
+from rdflib import Graph
+
+from services.validation_service import ValidationService, QueryTimeout, _query_deadline
 
 
 PREFIXES = """
@@ -75,7 +78,7 @@ class TestSparqlConstraints(unittest.TestCase):
         self.assertEqual(report["not_evaluated_count"], 0)
 
     def test_values_query_is_skipped_not_run(self):
-        with patch("services.validation_service._call_with_timeout") as run:
+        with patch("services.validation_service._query_deadline") as run:
             report = self.service.validate_rdf(DATA, SHAPES % VALUES_QUERY)
             run.assert_not_called()                             # never handed to rdflib
         self.assertNotIn("error", report)
@@ -94,20 +97,30 @@ class TestSparqlConstraints(unittest.TestCase):
         self.assertEqual(report["gate_decision"], "Needs review")
 
     def test_slow_query_times_out_and_run_completes(self):
+        @contextmanager
+        def expired(graph, seconds):
+            raise QueryTimeout("query exceeded 5 s")
+            yield  # noqa: unreachable, keeps it a generator
+
         with patch("services.validation_service._query_timeout_sec", return_value=5.0), \
-             patch("services.validation_service._call_with_timeout", return_value=(None, True)):
+             patch("services.validation_service._query_deadline", expired):
             report = self.service.validate_rdf(DATA, SHAPES % GOOD_QUERY)
         rules = rules_by_iri(report)
         self.assertEqual(rules[Q2]["status"], "Not evaluated")
         self.assertIn("did not finish within 5 s", rules[Q2]["advice"])
         self.assertEqual(rules[Q1]["status"], "Fail")
 
-    def test_call_with_timeout(self):
-        self.assertEqual(_call_with_timeout(lambda: 42, 1.0), (42, False))
-        value, timed_out = _call_with_timeout(lambda: time.sleep(2), 0.05)
-        self.assertTrue(timed_out)
-        with self.assertRaises(ValueError):
-            _call_with_timeout(lambda: (_ for _ in ()).throw(ValueError("boom")), 1.0)
+    def test_query_deadline_stops_the_query_and_restores_the_graph(self):
+        g = Graph().parse(data=DATA, format="turtle")
+        q = "SELECT ?s WHERE { ?s ?p ?o }"
+        with _query_deadline(g, 60):
+            self.assertEqual(len(list(g.query(q))), len(g))      # within the deadline: normal results
+        with self.assertRaises(QueryTimeout):
+            with _query_deadline(g, 0):
+                time.sleep(0.01)
+                list(g.query(q))                                 # past the deadline: stopped at the first lookup
+        self.assertEqual(len(list(g.query(q))), len(g))          # the graph works normally again afterwards
+        self.assertNotIn("triples", g.__dict__)
 
     def test_pyshacl_refusal_is_an_error_event_not_a_crash(self):
         refused = (False, ValidationFailure("A SPARQL Constraint must not contain a VALUES clause."), "")
