@@ -61,6 +61,22 @@ def unsupported_sparql_clauses(select_text: str) -> List[str]:
     return [name for name, rx in _UNSUPPORTED_SPARQL if rx.search(select_text or "")]
 
 
+def shacl_structure_problem(shape_graph: Graph) -> Optional[str]:
+    """Why the graph is not well-formed SHACL (checked against the W3C SHACL-for-SHACL shapes), or None.
+    pySHACL raises on such a shape while it validates data (e.g. "sh:inverseOf is not a known property for a
+    sh:path"), which would stop the whole run, so both the verifier and the validation check this first."""
+    try:
+        pyshacl.validate(Graph(), shacl_graph=shape_graph, meta_shacl=True)
+    except Exception as e:
+        msgs = list(dict.fromkeys(re.findall(r"Message: (.+)", str(e))))
+        problem = "The shape is not valid SHACL: " + ("; ".join(msgs[:3]) if msgs else str(e)[:150])
+        if (None, URIRef(str(SH) + "inverseOf"), None) in shape_graph:
+            problem += (". `sh:inverseOf` does not exist in SHACL; an inverse property is written "
+                        "`sh:path [ sh:inversePath <property> ]`")
+        return problem
+    return None
+
+
 def unsupported_sparql_problems(shape_graph: Graph) -> List[str]:
     """One problem sentence per sh:sparql constraint in the graph that uses an unsupported clause."""
     problems = []
@@ -87,6 +103,8 @@ SHAPE_STRUCTURE_GUIDE = (
     "           sh:class cmpo:PolishingStep ;\n"
     "           sh:message \"Each CMP observation must be linked to exactly one polishing step.\"\n"
     "       ] .\n"
+    "   An inverse property is written `sh:path [ sh:inversePath cmpo:duringStep ]`; `sh:inverseOf` does not "
+    "exist in SHACL and makes the rule unusable.\n"
     "B. MEASUREMENTS ARE OBSERVATIONS. If the ontology records values as observations (e.g. a subclass of "
     "sosa:Observation linked to a parameter via sosa:observedProperty and to its value via sosa:hasSimpleResult), "
     "then parameter classes such as Pressure or Velocity are NOT things that have values, and a rule about ONE kind "
@@ -419,11 +437,9 @@ class SHACLVerifier:
             return None, [f"The shape is not valid Turtle: {str(e)[:150]}"], []
 
         problems = []
-        try:
-            pyshacl.validate(Graph(), shacl_graph=g, meta_shacl=True)
-        except Exception as e:
-            msgs = list(dict.fromkeys(re.findall(r"Message: (.+)", str(e))))
-            problems.append("The shape is not valid SHACL: " + ("; ".join(msgs[:3]) if msgs else str(e)[:150]))
+        structure = shacl_structure_problem(g)
+        if structure:
+            problems.append(structure)
 
         targets = (SH.targetClass, SH.targetNode, SH.targetSubjectsOf, SH.targetObjectsOf)
         if not any(next(g.triples((None, t, None)), None) for t in targets):

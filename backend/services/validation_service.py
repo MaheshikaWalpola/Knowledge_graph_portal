@@ -12,7 +12,7 @@ from rdflib import Graph, Namespace, RDF, RDFS, URIRef
 from pyshacl import validate
 
 from services.local_llm_service import LocalLLMService
-from services.shacl_verifier import SHACLVerifier, SHAPE_STRUCTURE_GUIDE, compact_schema, unsupported_sparql_clauses
+from services.shacl_verifier import SHACLVerifier, SHAPE_STRUCTURE_GUIDE, compact_schema, unsupported_sparql_clauses, shacl_structure_problem
 from services import generation_log_service as genlog
 from prompts.shacl_generation import PROMPT_VERSION, SYSTEM_PROMPT, build_user_prompt, render_override
 from reportlab.lib.pagesizes import letter
@@ -866,6 +866,18 @@ class ValidationService:
         num_shapes = len(shape_nodes_set)
         yield {"step": "shapes_parsed", "message": f"Validation rules loaded successfully ({num_shapes} rules found)"}
 
+        # Step 1b: a rule that is not well-formed SHACL (e.g. sh:path [ sh:inverseOf ... ]) makes pySHACL stop
+        # the whole run; such rules are set aside as "Not evaluated" so the other rules can still be checked
+        not_evaluated = {}      # shape IRI -> why the rule could not be evaluated
+        malformed = set()
+        for shape_node in shape_nodes_set:
+            problem = shacl_structure_problem(_shape_subgraph(g_shapes, shape_node))
+            if problem:
+                malformed.add(shape_node)
+                not_evaluated[str(shape_node)] = problem + ". Run Verify rules so the AI can repair it, or fix it by hand."
+        if malformed:
+            yield {"step": "shapes_parsed", "message": f"{len(malformed)} rule(s) are not valid SHACL and will be reported as not evaluated"}
+
         loaded = yield from self._load_combined_graph(data_ttl, schema_ttl)
         if loaded is None:
             return
@@ -893,11 +905,11 @@ class ValidationService:
         bulk_violated_shapes = set()
         bulk_shape_failed_nodes = {}
         sparql_bnodes = set()
-        # shape IRI -> why its query-based rule could not be evaluated (unsupported clause or timeout)
-        not_evaluated = {}
         query_timeout = _query_timeout_sec()
 
         for shape_node in shape_nodes_set:
+            if shape_node in malformed:
+                continue
             sparql_constraints = list(g_shapes.objects(shape_node, SH.sparql))
             if not sparql_constraints:
                 continue
@@ -980,10 +992,13 @@ class ValidationService:
         g_shapes_stripped = Graph()
         for pfx, ns in g_shapes.namespaces():
             g_shapes_stripped.bind(pfx, ns)
+        malformed_triples = set()
+        for shape_node in malformed:
+            malformed_triples |= set(_shape_subgraph(g_shapes, shape_node))
         for s, p, o in g_shapes:
             if p == SH.sparql and o in sparql_bnodes:
                 continue
-            if s in sparql_bnodes:
+            if s in sparql_bnodes or (s, p, o) in malformed_triples:
                 continue
             g_shapes_stripped.add((s, p, o))
 
@@ -1088,7 +1103,10 @@ class ValidationService:
             )
             elapsed = round(time.time() - start_time, 1)
         except Exception as e:
-            yield {"step": "error", "message": f"Validation engine error: {str(e)[:200]}", "error": True}
+            text = str(e)
+            if "Malformed shape" in text:
+                text = "one of the rules is not valid SHACL and the engine stopped. Run Verify rules and repair the flagged rules. " + text
+            yield {"step": "error", "message": f"Validation engine error: {text[:260]}", "error": True}
             return None
         if not isinstance(results_graph, Graph):
             # pySHACL returns its ValidationFailure object instead of a graph when it refuses the shapes
