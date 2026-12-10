@@ -12,7 +12,8 @@ import {
 import { API } from "../../../config";
 
 // The model list comes from the backend (GET /validation/models): backend/models.yaml merged with the
-// models the Kiste server offers right now and the cloud providers whose API keys are set.
+// models the Kiste server offers right now and the cloud providers whose API keys are set; the dropdown
+// shows the catalog entries that are available.
 // Nothing is hard-coded here, so the dropdown always matches what the backend can actually call.
 
 export default function ModelSelector({
@@ -31,9 +32,11 @@ export default function ModelSelector({
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
       .then((data) => {
         if (cancelled) return;
-        // Every model the Kiste server offers right now (catalog entry or not), plus the cloud models with keys
+        // The catalog models (backend/models.yaml) the backend can call right now: Kiste models the server
+        // currently hosts, plus the cloud models with keys. Models the Kiste server hosts but the catalog
+        // does not list (small test builds, embedding models) stay out until they are added to models.yaml.
         const offered = (data.models || []).filter(
-          (m) => m.available !== false && (includeCloud || m.provider === "kiste")
+          (m) => m.in_catalog !== false && m.available !== false && (includeCloud || m.provider === "kiste")
         );
         setModels(offered);
         setLoadError(false);
