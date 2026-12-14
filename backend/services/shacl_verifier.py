@@ -13,7 +13,8 @@ from pyshacl.helper.sparql_query_helper import SPARQLQueryHelper
 import services.rdflib_threadsafe  # noqa: F401  (locks rdflib's SPARQL parser, which is not thread-safe)
 
 from core.config import settings
-from services.local_llm_service import LocalLLMService, KisteConnectionError
+from services.local_llm_service import LocalLLMService, KisteConnectionError, kiste_verification_options
+from services.shape_text import parse_shape, prefixes_from_text
 
 logger = logging.getLogger(__name__)
 
@@ -329,6 +330,17 @@ class SHACLVerifier:
     def __init__(self, llm_service: Optional[LocalLLMService] = None):
         self.llm = llm_service or LocalLLMService()
 
+    def _ask(self, messages: List[Dict[str, str]], model: Optional[str], **call: Any) -> str:
+        """
+        One AI call of the verifier. On the Kiste server it carries an output limit and, for Qwen models,
+        thinking off (kiste_verification_options): Qwen 3.5 otherwise thinks until the server's 32K limit and
+        answers nothing, which holds every rule behind it for minutes. Cloud models are called as before.
+        """
+        options = kiste_verification_options(model)
+        if options:
+            call["kiste_options"] = options
+        return self.llm._call_kiste(messages, model_override=model, **call)
+
     @staticmethod
     def extract_ontology_terms(schema_ttl_or_graph: Any) -> Set[str]:
         """
@@ -541,8 +553,7 @@ class SHACLVerifier:
             {"role": "system", "content": "You write minimal RDF test data in Turtle. You output only valid JSON."},
             {"role": "user", "content": prompt},
         ]
-        response = self.llm._call_kiste(messages, json_mode=True, temperature=0.2, model_override=model,
-                                        reasoning_effort=VERIFY_REASONING_EFFORT)
+        response = self._ask(messages, model, json_mode=True, temperature=0.2, reasoning_effort=VERIFY_REASONING_EFFORT)
         try:
             data = json.loads(_strip_fences(response))
         except Exception as e:
@@ -627,10 +638,10 @@ class SHACLVerifier:
             "code really does, including mistakes; do not guess what it was meant to do.\n\n"
             f"{self.logic_only(shape_graph)}"
         )
-        back_translation = self.llm._call_kiste(
+        back_translation = self._ask(
             [{"role": "system", "content": "You explain SHACL shapes literally and briefly. Plain text only."},
              {"role": "user", "content": describe}],
-            json_mode=False, temperature=0.0, model_override=model, reasoning_effort=VERIFY_REASONING_EFFORT
+            model, json_mode=False, temperature=0.0, reasoning_effort=VERIFY_REASONING_EFFORT
         ).strip()
 
         compare = (
@@ -647,10 +658,10 @@ class SHACLVerifier:
             "Return JSON only: {\"verdict\": \"...\", \"explanation\": \"one short sentence naming the difference, "
             "or empty if equivalent\"}"
         )
-        response = self.llm._call_kiste(
+        response = self._ask(
             [{"role": "system", "content": "You compare rules with what code does. You output only valid JSON."},
              {"role": "user", "content": compare}],
-            json_mode=True, temperature=0.0, model_override=model, reasoning_effort=VERIFY_REASONING_EFFORT
+            model, json_mode=True, temperature=0.0, reasoning_effort=VERIFY_REASONING_EFFORT
         )
         try:
             data = json.loads(_strip_fences(response))
@@ -704,8 +715,11 @@ class SHACLVerifier:
             {"role": "system", "content": "You are a SHACL code repair expert. You output only valid Turtle syntax without markdown."},
             {"role": "user", "content": prompt}
         ]
-        response = self.llm._call_kiste(messages, json_mode=False, temperature=0.1, model_override=model)
-        return _strip_fences(response)
+        response = self._ask(messages, model, json_mode=False, temperature=0.1)
+        # A repaired shape gets the same prefix care as a generated one: missing or misplaced @prefix lines
+        # are fixed before it is checked again, so the repair is not thrown away over a missing declaration
+        _, repaired, _ = parse_shape(_strip_fences(response), prefixes_from_text(schema_ttl or ""))
+        return repaired
 
     def _check_once(self, rule_text: str, shape_ttl: str, known_terms: Set[str], ont_graph: Optional[Graph],
                     tests_future: Future, pool: ThreadPoolExecutor, model: Optional[str],

@@ -15,7 +15,7 @@ from services.llm_providers import (
     split_model, json_text, cloud_providers, call_anthropic, call_openai, call_anthropic_meta, call_openai_meta,
     LLMProviderError, KisteConnectionError,
 )
-from services.local_llm_service import LocalLLMService
+from services.local_llm_service import LocalLLMService, kiste_shape_generation_options
 
 
 MESSAGES = [
@@ -207,6 +207,62 @@ class TestOpenAI(unittest.TestCase):
         with patch.dict(sys.modules, {"openai": sdk}), patch.dict("os.environ", {"OPENAI_API_KEY": ""}):
             with self.assertRaises(LLMProviderError):
                 call_openai("gpt-5.5", MESSAGES)
+
+
+class TestKisteShapeGenerationOptions(unittest.TestCase):
+    """The output limit and Qwen's thinking switch belong to shape generation on Kiste and to nothing else."""
+
+    def test_qwen_on_kiste_gets_the_limit_and_thinking_off(self):
+        self.assertEqual(kiste_shape_generation_options("Qwen3.5-9B-MLX-4bit"),
+                         {"max_tokens": 4000, "chat_template_kwargs": {"enable_thinking": False}})
+
+    def test_other_kiste_models_get_the_limit_only(self):
+        for model in ("gemma-4-26B-A4B-it-QAT-MLX-4bit", "gpt-oss-120b-MXFP4-Q8", "DeepSeek-V4.1-Flash-1017-oQ4e-mtp"):
+            self.assertEqual(kiste_shape_generation_options(model), {"max_tokens": 4000}, model)
+
+    def test_cloud_models_get_nothing(self):
+        self.assertEqual(kiste_shape_generation_options("anthropic/claude-opus-5-5"), {})
+        self.assertEqual(kiste_shape_generation_options("openai/gpt-5.5"), {})
+
+    def test_default_kiste_model_and_the_env_limit(self):
+        with patch("services.local_llm_service.MODEL_NAME", "Qwen3.5-9B-MLX-4bit"), \
+                patch.dict("os.environ", {"KISTE_SHAPE_MAX_TOKENS": "0"}):
+            self.assertEqual(kiste_shape_generation_options(None), {"chat_template_kwargs": {"enable_thinking": False}})
+        with patch("services.local_llm_service.MODEL_NAME", "gemma-4-e4b-it-4bit"), \
+                patch.dict("os.environ", {"KISTE_SHAPE_MAX_TOKENS": "not a number"}):
+            self.assertEqual(kiste_shape_generation_options(None), {"max_tokens": 4000})
+
+    def _sent_body(self, **call):
+        body = json.dumps({"model": "m", "choices": [{"message": {"content": "ttl"}}]}).encode()
+
+        class FakeResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self):
+                return body
+
+        with patch("services.local_llm_service.KISTE_API_KEY", "k"), patch("services.local_llm_service.KISTE_API_URL", "https://x/v1"), \
+                patch("services.local_llm_service.urllib.request.urlopen", return_value=FakeResponse()) as urlopen:
+            LocalLLMService()._call_kiste_meta(MESSAGES, temperature=0, **call)
+        return json.loads(urlopen.call_args.args[0].data.decode())
+
+    def test_options_reach_the_kiste_request_only_when_passed(self):
+        options = kiste_shape_generation_options("Qwen3.5-9B-MLX-4bit")
+        sent = self._sent_body(model_override="Qwen3.5-9B-MLX-4bit", kiste_options=options)
+        self.assertEqual((sent["max_tokens"], sent["chat_template_kwargs"]), (4000, {"enable_thinking": False}))
+        # every other caller (verification, questions, chat, PDF conversion) passes no options: the body is as before
+        plain = self._sent_body(model_override="Qwen3.5-9B-MLX-4bit")
+        self.assertEqual(set(plain), {"model", "messages", "temperature"})
+
+    def test_cloud_providers_never_receive_kiste_options(self):
+        with patch("services.local_llm_service.call_anthropic_meta", return_value=("a", {"model": "claude-x"})) as claude:
+            LocalLLMService()._call_kiste_meta(MESSAGES, model_override="anthropic/claude-opus-5-5",
+                                               kiste_options={"max_tokens": 4000})
+        self.assertNotIn("max_tokens", str(claude.call_args))
 
 
 if __name__ == "__main__":

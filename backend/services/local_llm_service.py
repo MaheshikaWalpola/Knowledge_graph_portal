@@ -27,9 +27,45 @@ def strip_markdown(text: str) -> str:
     return text
 
 
+def kiste_shape_generation_options(model_override: Optional[str]) -> Dict[str, Any]:
+    """
+    Extra request fields for ONE kind of call: SHACL shape generation on the Kiste server. Empty for the
+    cloud providers, so nothing changes for them.
+    - max_tokens (KISTE_SHAPE_MAX_TOKENS, default 4000; 0 switches it off): a shape needs a few hundred tokens,
+      and without a limit a model that falls into a loop holds the server until its 32K limit (about 13 minutes).
+    - Qwen models only: hidden thinking off. Qwen 3.5 can think until the output limit and then answer nothing.
+    """
+    return _kiste_options(model_override, "KISTE_SHAPE_MAX_TOKENS", 4000)
+
+
+def kiste_verification_options(model_override: Optional[str]) -> Dict[str, Any]:
+    """
+    The same two fields for the AI calls of Verify rules on the Kiste server (test data, back-translation,
+    meaning comparison, repair). The limit is larger (KISTE_VERIFY_MAX_TOKENS, default 6000; 0 switches it off)
+    because one test-data answer holds several small graphs. Empty for the cloud providers.
+    """
+    return _kiste_options(model_override, "KISTE_VERIFY_MAX_TOKENS", 6000)
+
+
+def _kiste_options(model_override: Optional[str], limit_env: str, default_limit: int) -> Dict[str, Any]:
+    provider, model = split_model(model_override)
+    if provider != "kiste":
+        return {}
+    options: Dict[str, Any] = {}
+    try:
+        max_tokens = int(os.getenv(limit_env, str(default_limit)))
+    except ValueError:
+        max_tokens = default_limit
+    if max_tokens > 0:
+        options["max_tokens"] = max_tokens
+    if "qwen" in (model or MODEL_NAME or "").lower():
+        options["chat_template_kwargs"] = {"enable_thinking": False}
+    return options
+
+
 class LocalLLMService:
     def _call_kiste(self, messages: List[Dict[str, str]], json_mode: bool = False, temperature: float = 0.7, model_override: str = None,
-                    reasoning_effort: Optional[str] = None) -> str:
+                    reasoning_effort: Optional[str] = None, kiste_options: Optional[Dict[str, Any]] = None) -> str:
         """
         Send a chat request to the selected AI model and return its answer text.
         model_override is a Kiste model name, or "anthropic/<model>" / "openai/<model>" for the cloud providers
@@ -37,6 +73,7 @@ class LocalLLMService:
         json_mode asks for a JSON object and strips any code fences or chatter around it.
         reasoning_effort ("low", "medium", "high") limits hidden reasoning on models that support it.
         The name is kept because every service calls it; the Kiste HTTP call itself is _call_kiste_server.
+        kiste_options are extra request fields for the Kiste server only; the cloud providers never receive them.
         """
         provider, model = split_model(model_override)
         if provider == "anthropic":
@@ -44,18 +81,25 @@ class LocalLLMService:
         elif provider == "openai":
             text = call_openai(model, messages, json_mode, reasoning_effort, timeout=KISTE_TIMEOUT)
         elif provider == "kiste":
-            text = self._call_kiste_server(messages, json_mode, temperature, model, reasoning_effort)
+            if kiste_options:
+                text = self._call_kiste_server_meta(messages, json_mode, temperature, model, reasoning_effort,
+                                                    kiste_options)[0]
+            else:
+                text = self._call_kiste_server(messages, json_mode, temperature, model, reasoning_effort)
         else:
             raise LLMProviderError(f"Unknown AI provider '{provider}' in model '{model_override}'.")
         return json_text(text) if json_mode else text
 
     def _call_kiste_meta(self, messages: List[Dict[str, str]], json_mode: bool = False, temperature: float = 0.7,
-                         model_override: Optional[str] = None, reasoning_effort: Optional[str] = None) -> Tuple[str, Dict[str, Any]]:
+                         model_override: Optional[str] = None, reasoning_effort: Optional[str] = None,
+                         kiste_options: Optional[Dict[str, Any]] = None) -> Tuple[str, Dict[str, Any]]:
         """
         Same as _call_kiste, but also returns what the API reported about the call:
         {"model": <model id from the response>, "provider": kiste|anthropic|openai, "host": kiste|api,
          "temperature": <value sent, or None for the cloud providers, which fix it themselves>}.
         Used where the exact model that produced an answer must be recorded (the SHACL generation log).
+        kiste_options are extra request fields for the Kiste server only (see kiste_shape_generation_options);
+        the cloud providers never receive them.
         """
         provider, model = split_model(model_override)
         if provider == "anthropic":
@@ -65,7 +109,11 @@ class LocalLLMService:
             text, meta = call_openai_meta(model, messages, json_mode, reasoning_effort, timeout=KISTE_TIMEOUT)
             meta.update(provider="openai", host="api", temperature=None)
         elif provider == "kiste":
-            text, meta = self._call_kiste_server_meta(messages, json_mode, temperature, model, reasoning_effort)
+            if kiste_options:
+                text, meta = self._call_kiste_server_meta(messages, json_mode, temperature, model, reasoning_effort,
+                                                          kiste_options)
+            else:
+                text, meta = self._call_kiste_server_meta(messages, json_mode, temperature, model, reasoning_effort)
             meta.update(provider="kiste", host="kiste", temperature=temperature)
         else:
             raise LLMProviderError(f"Unknown AI provider '{provider}' in model '{model_override}'.")
@@ -77,8 +125,10 @@ class LocalLLMService:
         return self._call_kiste_server_meta(messages, json_mode, temperature, model, reasoning_effort)[0]
 
     def _call_kiste_server_meta(self, messages: List[Dict[str, str]], json_mode: bool, temperature: float,
-                                model: Optional[str], reasoning_effort: Optional[str]) -> Tuple[str, Dict[str, Any]]:
-        """Call the Kiste API; returns (answer text, {"model": model id from the response})."""
+                                model: Optional[str], reasoning_effort: Optional[str],
+                                extra_fields: Optional[Dict[str, Any]] = None) -> Tuple[str, Dict[str, Any]]:
+        """Call the Kiste API; returns (answer text, {"model": model id from the response}).
+        extra_fields are added to the request body as they are (only shape generation passes any)."""
         if not KISTE_API_KEY:
             raise KisteConnectionError("We are experiencing connection issues with the AI server. Please try again shortly.")
         
@@ -92,6 +142,8 @@ class LocalLLMService:
             data["response_format"] = {"type": "json_object"}
         if reasoning_effort:
             data["reasoning_effort"] = reasoning_effort
+        if extra_fields:
+            data.update(extra_fields)
 
         headers = {
             "Content-Type": "application/json",

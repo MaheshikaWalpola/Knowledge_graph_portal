@@ -11,7 +11,7 @@ from typing import List, Dict, Any, Optional
 from rdflib import Graph, Namespace, RDF, RDFS, URIRef
 from pyshacl import validate
 
-from services.local_llm_service import LocalLLMService
+from services.local_llm_service import LocalLLMService, kiste_shape_generation_options
 from services.shacl_verifier import SHACLVerifier, SHAPE_STRUCTURE_GUIDE, compact_schema, unsupported_sparql_clauses, shacl_structure_problem
 from services.shape_text import parse_shape, prefixes_from_text, extract_raw_blocks, append_raw_blocks
 from services import generation_log_service as genlog
@@ -439,7 +439,11 @@ class ValidationService:
             try:
                 # Temperature 0 for Kiste so repeated runs are comparable; the cloud providers fix it themselves
                 if hasattr(self.llm, "_call_kiste_meta"):
-                    response, meta = self.llm._call_kiste_meta(messages, json_mode=False, temperature=0, model_override=model)
+                    # Kiste only: an output limit, and thinking off for Qwen (empty for cloud models)
+                    shape_options = kiste_shape_generation_options(model)
+                    extra = {"kiste_options": shape_options} if shape_options else {}
+                    response, meta = self.llm._call_kiste_meta(messages, json_mode=False, temperature=0,
+                                                               model_override=model, **extra)
                 else:
                     response = self.llm._call_kiste(messages, json_mode=False, temperature=0, model_override=model)
                 clean_ttl = re.sub(r"^```[a-zA-Z]*\n", "", response)

@@ -107,8 +107,11 @@ class FakeLLM:
         self.verdict = verdict
         self.repairs = list(repairs)
         self.calls = []
+        self.kiste_options_seen = []
 
-    def _call_kiste(self, messages, json_mode=False, temperature=0.7, model_override=None, reasoning_effort=None):
+    def _call_kiste(self, messages, json_mode=False, temperature=0.7, model_override=None, reasoning_effort=None,
+                    kiste_options=None):
+        self.kiste_options_seen.append(kiste_options)
         system = messages[0]["content"]
         if "test data" in system:
             self.calls.append("tests")
@@ -291,6 +294,34 @@ class TestSHACLVerifier(unittest.TestCase):
             result = self.verify(FakeLLM(), HALLUCINATED_SHAPE)
             self.assertEqual(result["verification"], "verified")
             self.assertEqual(result["reason"], "verification disabled")
+
+    # --- Kiste request options of the verifier's AI calls ---
+
+    def test_qwen_on_kiste_is_verified_with_thinking_off_and_an_output_limit(self):
+        llm = FakeLLM()
+        result = self.verify(llm, VALID_SHAPE, model="Qwen3.5-9B-MLX-4bit")
+        self.assertEqual(result["verification"], "verified")
+        self.assertEqual(len(llm.kiste_options_seen), len(llm.calls))  # test data, describe, compare: every call
+        for options in llm.kiste_options_seen:
+            self.assertEqual(options, {"max_tokens": 6000, "chat_template_kwargs": {"enable_thinking": False}})
+
+    def test_other_kiste_models_keep_their_thinking_and_get_the_limit(self):
+        llm = FakeLLM()
+        self.verify(llm, VALID_SHAPE, model="gemma-4-26B-A4B-it-QAT-MLX-4bit")
+        self.assertEqual(set(map(str, llm.kiste_options_seen)), {str({"max_tokens": 6000})})
+
+    def test_cloud_models_are_verified_as_before(self):
+        for model in ("anthropic/claude-opus-5-5", "openai/gpt-5.5"):
+            llm = FakeLLM()
+            self.verify(llm, VALID_SHAPE, model=model)
+            self.assertEqual(set(llm.kiste_options_seen), {None}, model)
+
+    def test_repaired_shape_without_prefix_lines_is_still_usable(self):
+        body = "\n".join(l for l in VALID_SHAPE.splitlines() if not l.strip().lower().startswith("@prefix"))
+        llm = FakeLLM(verdicts=["narrower", "equivalent"], repairs=(body,))
+        result = self.verify(llm, LENIENT_SHAPE)
+        self.assertEqual(result["verification"], "repaired")
+        self.assertIn("@prefix", result["shape_ttl"])
 
 
 if __name__ == "__main__":
