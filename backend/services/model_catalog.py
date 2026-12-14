@@ -1,6 +1,7 @@
 """
 The AI model catalog: backend/models.yaml (every model the portal knows, and which ones are in the study)
-merged with the live Kiste model list (GET <KISTE_BASE_URL>/v1/models, read once at startup) and the cloud
+merged with the live Kiste model list (GET <KISTE_BASE_URL>/v1/models, read at startup and again whenever it is
+older than KISTE_MODELS_TTL_SEC, default 60 s, so a model Kiste loads or unloads shows up without a restart) and the cloud
 providers whose API keys are set. GET /validation/models serves the merged list; the dropdown shows it.
 
 Each merged entry:
@@ -16,6 +17,8 @@ import json
 import logging
 import os
 import ssl
+import threading
+import time
 import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -30,8 +33,19 @@ CATALOG_PATH = Path(__file__).resolve().parent.parent / "models.yaml"
 PROVIDER_LABELS = {"kiste": "Kiste", "anthropic": "Claude", "openai": "OpenAI"}
 REQUIRED_KEYS = ("id", "label", "provider", "host", "include_in_study")
 
-# id -> entry of the live Kiste list; None until read, and None again when the read failed
+# id -> entry of the live Kiste list; None until the first successful read. A later failed read keeps the list
+# read before (a stale list beats no list) and is retried after the TTL.
 _kiste_live: Optional[Dict[str, Dict[str, Any]]] = None
+_kiste_read_at: float = 0.0          # time.monotonic() of the last read attempt
+_kiste_lock = threading.Lock()
+
+
+def kiste_models_ttl_sec() -> float:
+    """How long the live list is trusted before it is read again (KISTE_MODELS_TTL_SEC, default 60; 0 = every request)."""
+    try:
+        return max(0.0, float(os.getenv("KISTE_MODELS_TTL_SEC", "60")))
+    except ValueError:
+        return 60.0
 
 
 def kiste_base_url() -> str:
@@ -58,25 +72,36 @@ def fetch_kiste_models(timeout: float = 10) -> List[Dict[str, Any]]:
     return [m for m in items if isinstance(m, dict) and m.get("id")]
 
 
-def refresh_kiste_models() -> Optional[List[str]]:
-    """Read the live Kiste list into the cache and print it. Returns the ids, or None when the read failed."""
-    global _kiste_live
-    try:
-        models = fetch_kiste_models()
-    except Exception as e:
-        _kiste_live = None
-        logger.warning("Kiste model list could not be read from %s/v1/models (%s); offering the catalog as is", kiste_base_url(), e)
-        return None
-    _kiste_live = {m["id"]: m for m in models}
-    ids = sorted(_kiste_live)
-    logger.info("Kiste models (%d): %s", len(ids), ", ".join(ids))
-    missing = [e["id"] for e in load_catalog() if e["provider"] == "kiste" and e["id"] not in _kiste_live]
-    if missing:
-        logger.warning("models.yaml lists Kiste models the server does not offer right now: %s", ", ".join(missing))
-    return ids
+def refresh_kiste_models(timeout: float = 10) -> Optional[List[str]]:
+    """
+    Read the live Kiste list into the cache. The list and the catalog models the server does not offer are
+    logged when they differ from the previous read. Returns the ids, or None when the read failed (the list
+    read earlier, if any, is kept).
+    """
+    global _kiste_live, _kiste_read_at
+    with _kiste_lock:
+        _kiste_read_at = time.monotonic()
+        try:
+            models = fetch_kiste_models(timeout=timeout)
+        except Exception as e:
+            logger.warning("Kiste model list could not be read from %s/v1/models (%s); %s", kiste_base_url(), e,
+                           "keeping the list read earlier" if _kiste_live is not None else "offering the catalog as is")
+            return None
+        previous = set(_kiste_live) if _kiste_live is not None else None
+        _kiste_live = {m["id"]: m for m in models}
+        ids = sorted(_kiste_live)
+        if previous != set(ids):
+            logger.info("Kiste models (%d): %s", len(ids), ", ".join(ids))
+            missing = [e["id"] for e in load_catalog() if e["provider"] == "kiste" and e["id"] not in _kiste_live]
+            if missing:
+                logger.warning("models.yaml lists Kiste models the server does not offer right now: %s", ", ".join(missing))
+        return ids
 
 
 def kiste_live_models() -> Optional[Dict[str, Dict[str, Any]]]:
+    """The cached live list, read again when older than the TTL (a short timeout: this runs on request)."""
+    if time.monotonic() - _kiste_read_at >= kiste_models_ttl_sec():   # a TTL of 0 reads it every time
+        refresh_kiste_models(timeout=3)
     return _kiste_live
 
 

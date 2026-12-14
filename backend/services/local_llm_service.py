@@ -13,7 +13,7 @@ from services.llm_providers import (
 # Kiste API Configuration (OpenAI-compatible)
 KISTE_API_URL = os.getenv("KISTE_API_URL")
 KISTE_API_KEY = os.getenv("KISTE_API_KEY")
-MODEL_NAME = os.getenv("KISTE_MODEL")  # e.g. "Qwen3.6-35B-A3B-MLX-8bit" or "gpt-oss-120b-MXFP4-Q8"
+MODEL_NAME = os.getenv("KISTE_MODEL")  # e.g. "Qwen3.5-9B-MLX-4bit" or "gpt-oss-120b-MXFP4-Q8"
 # Seconds to wait for an AI server (Kiste or a cloud provider) to respond; slow models with long prompts may need more
 KISTE_TIMEOUT = int(os.getenv("KISTE_TIMEOUT", "300"))
 

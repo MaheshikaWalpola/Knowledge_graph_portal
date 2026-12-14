@@ -92,7 +92,8 @@ async def api_models():
     The AI models the dropdowns offer: backend/models.yaml merged with the live Kiste model list and the cloud providers
     whose API key is set (services.model_catalog). "providers" is the older cloud-only view, kept for compatibility.
     """
-    return {"models": list_models(), "providers": cloud_providers()}
+    import asyncio
+    return {"models": await asyncio.to_thread(list_models), "providers": cloud_providers()}
 
 
 # --- Generation log: every AI-generated SHACL shape (services.generation_log_service) ---
@@ -401,6 +402,9 @@ async def api_verify_shacl_stream(
 
 def _note_validation_result(run: Dict[str, Any], event: Dict[str, Any]) -> None:
     """Copy the totals of the final validation report into the timing-log entry."""
+    if isinstance(event, dict) and event.get("error"):
+        run["detail"] = {"error": str(event.get("message", ""))[:300]}   # the run ended with an error event
+        return
     report = event.get("report") if isinstance(event, dict) else None
     if not isinstance(report, dict):
         return

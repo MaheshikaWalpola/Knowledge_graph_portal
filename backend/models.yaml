@@ -14,36 +14,28 @@ exclude:
 
 models:
   # --- Kiste (TU Chemnitz server) ---
-  - id: Qwen3.6-35B-A3B-MLX-8bit
-    label: Qwen 3.6 35B
+  - id: Qwen3.5-9B-MLX-4bit
+    label: Qwen 3.5 9B
     provider: kiste
     host: kiste
     include_in_study: true
-    description: Best for general-purpose matching tasks
+    description: Best for general-purpose matching tasks (replaces Qwen 3.6 35B, which Kiste no longer hosts)
     context_window: 262K
 
-  - id: DeepSeek-V4-Flash-0731-MXFP4-MLX
-    label: DeepSeek V4 Flash
+  - id: DeepSeek-V4.1-Flash-1017-oQ4e-mtp
+    label: DeepSeek V4.1 Flash
     provider: kiste
     host: kiste
     include_in_study: true
-    description: Fast responses with large context window
+    description: Fast responses with large context window (replaces DeepSeek V4 Flash, which Kiste no longer hosts)
     context_window: 1M
 
-  - id: gpt-oss-120b-MLX-8bit
-    label: GPT-OSS 120B (8-bit)
-    provider: kiste
-    host: kiste
-    include_in_study: true
-    description: High-quality reasoning, larger model
-    context_window: 131K
-
   - id: gpt-oss-120b-MXFP4-Q8
-    label: GPT-OSS 120B (MXFP4)
+    label: GPT-OSS 120B
     provider: kiste
     host: kiste
-    include_in_study: false   # same model as the 8-bit build
-    description: Quantized variant, slightly faster
+    include_in_study: true    # the only GPT-OSS build Kiste hosts (the 8-bit build is gone)
+    description: High-quality reasoning, larger model
     context_window: 131K
 
   - id: gemma-4-26B-A4B-it-QAT-MLX-4bit
@@ -63,13 +55,13 @@ models:
     context_window: 32K
     tag: Fast
 
-  - id: GLM-5.3-Flash-oQ4e-mtp
-    label: GLM 5.3 Flash
+  - id: Ministral-3-8B-Instruct-2512-4bit
+    label: Ministral 3 8B
     provider: kiste
     host: kiste
-    include_in_study: false   # not confirmed as a study model yet
-    description: Zhipu's open model with fast multi-token decoding
-    context_window: 131K
+    include_in_study: false   # not a study model; stands in for GLM 5.3 Flash, which Kiste no longer hosts
+    description: Mistral's compact instruction-tuned model with a large context window
+    context_window: 262K
 
   - id: Phi-3-mini-4k-instruct-mlx
     label: Phi-3 Mini 4K

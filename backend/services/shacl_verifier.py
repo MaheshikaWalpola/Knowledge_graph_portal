@@ -8,6 +8,7 @@ from typing import List, Dict, Any, Optional, Set, Tuple, Callable
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, XSD, URIRef, BNode
 from rdflib.compare import isomorphic
 import pyshacl
+from pyparsing import ParseException
 from pyshacl.helper.sparql_query_helper import SPARQLQueryHelper
 import services.rdflib_threadsafe  # noqa: F401  (locks rdflib's SPARQL parser, which is not thread-safe)
 
@@ -61,19 +62,52 @@ def unsupported_sparql_clauses(select_text: str) -> List[str]:
     return [name for name, rx in _UNSUPPORTED_SPARQL if rx.search(select_text or "")]
 
 
+def _probe_data(shape_graph: Graph) -> Graph:
+    """One focus node per target of the shapes, so that pySHACL loads every constraint when it runs on it."""
+    probe = Graph()
+    node, other = URIRef("urn:probe:focus"), URIRef("urn:probe:other")
+    for cls in shape_graph.objects(None, SH.targetClass):
+        probe.add((node, RDF.type, cls))
+    for p in shape_graph.objects(None, SH.targetSubjectsOf):
+        probe.add((node, p, other))
+    for p in shape_graph.objects(None, SH.targetObjectsOf):
+        probe.add((other, p, node))
+    for n in shape_graph.objects(None, SH.targetNode):
+        probe.add((n, RDF.type, URIRef("urn:probe:Thing")))
+    return probe
+
+
+def _error_text(e: BaseException, limit: int = 160) -> str:
+    text = str(e).split("For reference, see")[0].strip()
+    return text[:limit]
+
+
 def shacl_structure_problem(shape_graph: Graph) -> Optional[str]:
-    """Why the graph is not well-formed SHACL (checked against the W3C SHACL-for-SHACL shapes), or None.
-    pySHACL raises on such a shape while it validates data (e.g. "sh:inverseOf is not a known property for a
-    sh:path"), which would stop the whole run, so both the verifier and the validation check this first."""
+    """Why pySHACL cannot run the shape, or None. Two checks: the W3C SHACL-for-SHACL shapes (e.g. a sh:path
+    using sh:inverseOf), then a run on probe data with one focus node per target, which makes pySHACL load
+    every constraint and parse every sh:select (e.g. sh:qualifiedValueShape without a count, or a query that
+    is not valid SPARQL). Any of these would otherwise stop the whole validation with an engine error, so both
+    the verifier and the validation check this first."""
     try:
         pyshacl.validate(Graph(), shacl_graph=shape_graph, meta_shacl=True)
     except Exception as e:
         msgs = list(dict.fromkeys(re.findall(r"Message: (.+)", str(e))))
-        problem = "The shape is not valid SHACL: " + ("; ".join(msgs[:3]) if msgs else str(e)[:150])
+        problem = "The shape is not valid SHACL: " + ("; ".join(msgs[:3]) if msgs else _error_text(e))
         if (None, URIRef(str(SH) + "inverseOf"), None) in shape_graph:
             problem += (". `sh:inverseOf` does not exist in SHACL; an inverse property is written "
                         "`sh:path [ sh:inversePath <property> ]`")
         return problem
+    try:
+        pyshacl.validate(_probe_data(shape_graph), shacl_graph=shape_graph, inference="none")
+    except ParseException as e:
+        return ("Its SPARQL query is not valid SPARQL: " + _error_text(e) +
+                ". Check the parentheses: the whole FILTER condition goes inside one pair, e.g. FILTER ( (...) || (...) )")
+    except Exception as e:
+        text = _error_text(e)
+        if "Unknown namespace prefix" in text:
+            return ("Its SPARQL query uses a prefix that is not declared for SPARQL (" + text.split(":")[-1].strip() +
+                    "). Write full IRIs in angle brackets inside sh:select; Turtle @prefix lines do not apply there")
+        return "pySHACL cannot load the shape: " + text
     return None
 
 
@@ -104,7 +138,8 @@ SHAPE_STRUCTURE_GUIDE = (
     "           sh:message \"Each CMP observation must be linked to exactly one polishing step.\"\n"
     "       ] .\n"
     "   An inverse property is written `sh:path [ sh:inversePath cmpo:duringStep ]`; `sh:inverseOf` does not "
-    "exist in SHACL and makes the rule unusable.\n"
+    "exist in SHACL and makes the rule unusable. `sh:qualifiedValueShape` always comes with "
+    "`sh:qualifiedMinCount` or `sh:qualifiedMaxCount`.\n"
     "B. MEASUREMENTS ARE OBSERVATIONS. If the ontology records values as observations (e.g. a subclass of "
     "sosa:Observation linked to a parameter via sosa:observedProperty and to its value via sosa:hasSimpleResult), "
     "then parameter classes such as Pressure or Velocity are NOT things that have values, and a rule about ONE kind "
@@ -133,7 +168,11 @@ SHAPE_STRUCTURE_GUIDE = (
     "fails. For a rule about several classes, either write one shape per class or bind the class with a FILTER:\n"
     "       ?param <http://www.w3.org/2000/01/rdf-schema#subClassOf>* ?cls .\n"
     "       FILTER (?cls IN (<...#Pressure>, <...#Velocity>))\n"
-    "   Use FILTER NOT EXISTS { ... } where you would have used MINUS.\n"
+    "   Inside sh:select write every IRI in full, in angle brackets: the Turtle @prefix lines do not apply "
+    "inside the query and an undeclared prefix makes the rule unusable.\n"
+    "   Use FILTER NOT EXISTS { ... } where you would have used MINUS. The whole condition of a FILTER goes "
+    "inside one pair of parentheses: FILTER ( (?a != 0 && ?a != 1) || !isNumeric(?a) ), never "
+    "FILTER (...) || (...).\n"
     "D. KEEP QUERIES CHEAP: the data has tens of thousands of observations. Start from $this and a specific "
     "predicate (never `$this a ?anyType` or `$this ?p ?o`). Never compare $this with every other instance of its "
     "class: a rule that compares two observations must join them through something they share (the same step, "

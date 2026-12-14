@@ -1,7 +1,7 @@
 """
 Cloud AI providers (Claude by Anthropic, OpenAI) offered next to the local Kiste server.
 
-A model ID chosen in the frontend is either a bare Kiste model name ("Qwen3.6-35B-A3B-MLX-8bit") or
+A model ID chosen in the frontend is either a bare Kiste model name ("Qwen3.5-9B-MLX-4bit") or
 "<provider>/<model>" for a cloud provider ("anthropic/claude-opus-5-5", "openai/gpt-5.5").
 A provider is offered only when its API key is set in backend/.env; the SDK packages are imported on first
 use, so the backend starts without them.

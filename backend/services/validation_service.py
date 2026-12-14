@@ -13,6 +13,7 @@ from pyshacl import validate
 
 from services.local_llm_service import LocalLLMService
 from services.shacl_verifier import SHACLVerifier, SHAPE_STRUCTURE_GUIDE, compact_schema, unsupported_sparql_clauses, shacl_structure_problem
+from services.shape_text import parse_shape, prefixes_from_text, extract_raw_blocks, append_raw_blocks
 from services import generation_log_service as genlog
 from prompts.shacl_generation import PROMPT_VERSION, SYSTEM_PROMPT, build_user_prompt, render_override
 from reportlab.lib.pagesizes import letter
@@ -386,6 +387,7 @@ class ValidationService:
         generation_ids: Dict[int, Optional[str]] = {}
         known_terms = SHACLVerifier.extract_ontology_terms(schema_text)
         ctx = log_context or {}
+        ontology_prefixes = prefixes_from_text(schema_text)   # for shapes whose @prefix lines are missing
         prompt_override = (ctx.get("prompt_override") or "").strip() or None
         round_id = str(uuid4()) if ctx.get("user_email") else None
 
@@ -442,7 +444,9 @@ class ValidationService:
                     response = self.llm._call_kiste(messages, json_mode=False, temperature=0, model_override=model)
                 clean_ttl = re.sub(r"^```[a-zA-Z]*\n", "", response)
                 clean_ttl = re.sub(r"```$", "", clean_ttl.strip()).strip()
-                result = {"index": index, "rule": rule, "status": "success", "shacl": clean_ttl}
+                # The log keeps the model's own text; missing or misplaced @prefix lines are fixed for the pipeline
+                _, usable_ttl, _ = parse_shape(clean_ttl, ontology_prefixes)
+                result = {"index": index, "rule": rule, "status": "success", "shacl": usable_ttl}
                 generation_id = log_shape(index, rule, clean_ttl, meta, None, int((_time.perf_counter() - t0) * 1000))
             except Exception as e:
                 print(f"Error generating shape for rule '{rule}': {e}")
@@ -613,14 +617,16 @@ class ValidationService:
 
         # Merge all shapes into a final RDF graph to prettify and deduplicate prefixes
         final_ttl = ""
+        raw_blocks = {}   # rule index -> shape text that is not valid Turtle, carried along for repair
         if completed_shapes:
             g = Graph()
             ordered_subjects = []
             for idx in sorted(completed_shapes.keys()):
                 chunk = completed_shapes[idx]
                 try:
-                    chunk_g = Graph()
-                    chunk_g.parse(data=chunk, format="turtle")
+                    chunk_g, _, chunk_err = parse_shape(chunk, ontology_prefixes)
+                    if chunk_g is None:
+                        raise ValueError(chunk_err)
                     for t in chunk_g:
                         g.add(t)
                     for prefix, ns in chunk_g.namespaces():
@@ -629,7 +635,9 @@ class ValidationService:
                         if isinstance(s_, URIRef) and s_ not in ordered_subjects:
                             ordered_subjects.append(s_)
                 except Exception as parse_err:
-                    print(f"rdflib failed to parse chunk {idx}: {parse_err}. Using fallback concatenation later if needed.")
+                    # Not dropped: Verify rules can repair it and the report lists it as not evaluated
+                    print(f"rdflib failed to parse chunk {idx}: {parse_err}")
+                    raw_blocks[idx] = {"rule": rules[idx], "ttl": chunk, "error": str(parse_err)}
 
             try:
                 g.bind("sh", Namespace("http://www.w3.org/ns/shacl#"))
@@ -644,6 +652,8 @@ class ValidationService:
                 final_ttl = "\n\n".join(completed_shapes[idx] for idx in sorted(completed_shapes.keys()))
         else:
             final_ttl = "@prefix sh: <http://www.w3.org/ns/shacl#> .\n# Failed to generate any shapes."
+        if raw_blocks:
+            final_ttl = append_raw_blocks(final_ttl, raw_blocks)
 
         yield {"status": "completed", "shacl_ttl": final_ttl.strip(), "verification_map": verification_map,
                "generation_ids": [generation_ids.get(i) for i in range(len(rules))], "round_id": round_id}
@@ -671,13 +681,14 @@ class ValidationService:
             # Terms the user's real data uses are real (e.g. referenced but undeclared vocabularies)
             known_terms |= SHACLVerifier.extract_used_terms(instance_content)
         INST = "https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/"
+        ontology_prefixes = prefixes_from_text(schema_text)
 
-        g = Graph()
-        try:
-            g.parse(data=shapes_ttl, format="turtle")
-        except Exception as e:
-            yield {"status": "error", "message": f"Shapes are not valid Turtle: {e}"}
+        g, _, parse_err = parse_shape(shapes_ttl, ontology_prefixes)
+        if g is None:
+            yield {"status": "error", "message": f"Shapes are not valid Turtle: {parse_err}"}
             return
+        # Shapes that were not valid Turtle travel in the file as comment blocks; they get the same check/repair
+        raw_blocks = extract_raw_blocks(shapes_ttl)
 
         def find_subject(idx: int, rule: str):
             clean = rule.replace('"', '').strip()
@@ -700,14 +711,14 @@ class ValidationService:
             if cancelled.is_set():
                 return
             subj = subjects[index]
-            if subj is None:
+            if subj is None and index not in raw_blocks:
                 loop.call_soon_threadsafe(queue.put_nowait, {
                     "type": "final", "index": index, "rule": rule, "shacl": None,
                     "verification": "unverified", "attempts": 0, "unknown_terms": [],
                     "failed_examples": [], "reason": "Shape for this rule not found in the current code"
                 })
                 return
-            snippet = _shape_subgraph(g, subj).serialize(format="turtle")
+            snippet = raw_blocks[index]["ttl"] if subj is None else _shape_subgraph(g, subj).serialize(format="turtle")
 
             def on_progress(stage: str):
                 if cancelled.is_set():
@@ -763,12 +774,14 @@ class ValidationService:
 
                 # Write a changed/repaired shape back into the merged graph.
                 # Unverified shapes keep their original code so the user's version is not replaced by a failed fix.
-                if new_ttl and subjects[idx] is not None and verification in ("verified", "repaired"):
-                    new_g = Graph()
+                if new_ttl and (subjects[idx] is not None or idx in raw_blocks) and verification in ("verified", "repaired"):
                     try:
-                        new_g.parse(data=new_ttl, format="turtle")
-                        for t in list(_shape_subgraph(g, subjects[idx])):
-                            g.remove(t)
+                        new_g, _, new_err = parse_shape(new_ttl, ontology_prefixes)
+                        if new_g is None:
+                            raise ValueError(new_err)
+                        if subjects[idx] is not None:
+                            for t in list(_shape_subgraph(g, subjects[idx])):
+                                g.remove(t)
                         for t in new_g:
                             g.add(t)
                         for prefix, ns in new_g.namespaces():
@@ -777,6 +790,7 @@ class ValidationService:
                         new_roots = [s_ for s_ in new_g.subjects(unique=True) if isinstance(s_, URIRef)]
                         if new_roots and subjects[idx] not in new_roots:
                             subjects[idx] = new_roots[0]
+                        raw_blocks.pop(idx, None)   # repaired: the shape is a real shape again
                     except Exception as parse_err:
                         print(f"Could not merge verified shape {idx}: {parse_err}")
 
@@ -806,7 +820,8 @@ class ValidationService:
 
         self.last_verification_map = verification_map
         ordered = [subjects[i] for i in range(len(rules))]
-        yield {"status": "completed", "shacl_ttl": _serialize_shapes_in_order(g, ordered).strip(),
+        yield {"status": "completed",
+               "shacl_ttl": append_raw_blocks(_serialize_shapes_in_order(g, ordered).strip(), raw_blocks),
                "verification_map": verification_map}
 
     @staticmethod
@@ -865,6 +880,13 @@ class ValidationService:
 
         num_shapes = len(shape_nodes_set)
         yield {"step": "shapes_parsed", "message": f"Validation rules loaded successfully ({num_shapes} rules found)"}
+
+        # Rules whose shape is not valid Turtle travel in the file as comment blocks (see services.shape_text);
+        # they are reported as not evaluated so every rule the user asked for appears in the report
+        raw_blocks = {i: b for i, b in extract_raw_blocks(shapes_ttl).items()
+                      if not any(f"Question_{i + 1}_Shape" in str(s) for s in shape_nodes_set)}
+        if raw_blocks:
+            yield {"step": "shapes_parsed", "message": f"{len(raw_blocks)} rule(s) are not valid Turtle and will be reported as not evaluated"}
 
         # Step 1b: a rule that is not well-formed SHACL (e.g. sh:path [ sh:inverseOf ... ]) makes pySHACL stop
         # the whole run; such rules are set aside as "Not evaluated" so the other rules can still be checked
@@ -980,10 +1002,13 @@ class ValidationService:
 
                     yield {"step": "sparql_bulk", "message": f"Query: \"{short_label}\" — {len(results)} items flagged ({t1}s)"}
                 except Exception as e:
-                    import traceback
-                    print(f"[WARNING] Bulk query failed for {shape_node}: {e}\n{traceback.format_exc()}")
-                    yield {"step": "sparql_bulk", "message": f"Query fallback needed: {str(e)[:80]}"}
-                    sparql_bnodes.discard(sparql_bnode)
+                    # pySHACL uses the same parser and evaluator, so handing the query on would only end the
+                    # whole run with an engine error; the rule is reported as not evaluated instead
+                    print(f"[WARNING] Query of {shape_node} could not be run: {str(e)[:200]}")
+                    not_evaluated[shape_str] = (
+                        f"Its SPARQL query could not be run: {str(e)[:160]}. Run Verify rules so the AI can "
+                        "repair the query, or fix it by hand.")
+                    yield {"step": "sparql_bulk", "message": f"Query: \"{short_label}\" — failed ({str(e)[:70]}), skipped"}
 
         skipped_note = f", {len(not_evaluated)} rule(s) not evaluated" if not_evaluated else ""
         yield {"step": "sparql_done", "message": f"Bulk check complete: {len(bulk_violations)} items flagged across {len(bulk_violated_shapes)} rules{skipped_note}"}
@@ -1024,7 +1049,7 @@ class ValidationService:
             return len(set(g_combined.subjects(RDF.type, target_cls)))
 
         yield from self._emit_report(g_shapes, shape_nodes_set, violations, violated_shapes, shape_failed_nodes,
-                                     not_evaluated, focus_count, len(g_data), conforms, v_map)
+                                     not_evaluated, focus_count, len(g_data), conforms, v_map, raw_blocks)
 
     def _load_combined_graph(self, data_ttl: Optional[str], schema_ttl: Optional[str]):
         """Parses the data (and schema) into rdflib and materialises the subclass closure. Yields progress
@@ -1165,8 +1190,38 @@ class ValidationService:
 
         return violations, violated_shapes, shape_failed_nodes
 
+    @staticmethod
+    def _unparsed_rule_entry(idx: int, block: Dict[str, str], v_map) -> Dict[str, Any]:
+        """Report row for a rule whose shape is not valid Turtle (kept as a raw-shape block, never evaluated)."""
+        meta = v_map.get(str(idx)) or v_map.get(f"inst:Question_{idx + 1}_Shape") or {}
+        label = block.get("rule") or meta.get("rule_text") or f"Question {idx + 1}"
+        verification_status = meta.get("verification") or "not_checked"
+        return {
+            "shape_iri": f"inst:Question_{idx + 1}_Shape",
+            "shape_short": f"inst:Question_{idx + 1}_Shape",
+            "label": label,
+            "rule_text": label,
+            "target_class": "",
+            "target_class_short": "",
+            "status": "Not evaluated",
+            "failed_items_count": 0,
+            "total_focus_nodes": 0,
+            "suspicious": False,
+            "verification": verification_status,
+            "attempts": meta.get("attempts", 1),
+            "unknown_terms": meta.get("unknown_terms", []),
+            "failed_examples": [],
+            "reason": meta.get("reason", ""),
+            "advice": f"The shape is not valid Turtle: {block.get('error', '')}. "
+                      "Run Verify rules so the AI can repair it, or fix it by hand.",
+            "meaning": meta.get("meaning"),
+            "tests": meta.get("tests"),
+            "verification_label": VERIFICATION_LABELS.get(verification_status, verification_status),
+            "question_number": idx + 1,
+        }
+
     def _emit_report(self, g_shapes: Graph, shape_nodes_set, violations, violated_shapes, shape_failed_nodes,
-                     not_evaluated, focus_count, total_triples: int, conforms: bool, v_map):
+                     not_evaluated, focus_count, total_triples: int, conforms: bool, v_map, raw_blocks=None):
         """Builds the per-rule table, the summary and the gate decision, and yields the final report event."""
         SH = _SH
         all_shapes = []
@@ -1257,6 +1312,9 @@ class ValidationService:
                 "verification_label": VERIFICATION_LABELS.get(verification_status, verification_status),
                 "question_number": int(q_match.group(1)) if q_match else None
             })
+
+        for idx, block in (raw_blocks or {}).items():
+            all_shapes.append(self._unparsed_rule_entry(idx, block, v_map))
 
         # Keep the order the questions were asked in; shapes without a question number go last
         all_shapes.sort(key=lambda x: (x["question_number"] is None, x["question_number"] or 0, x["label"].lower()))

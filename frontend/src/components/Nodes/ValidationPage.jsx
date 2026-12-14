@@ -179,7 +179,7 @@ export default function ValidationPage({ user: propUser, onOpenAuth }) {
   const [aiContextPrompt, setAiContextPrompt] = useState("");
   const [numQuestions, setNumQuestions] = useState(10);
   const [manualQuestionsText, setManualQuestionsText] = useState("");
-  const [selectedModel, setSelectedModel] = useState("Qwen3.6-35B-A3B-MLX-8bit");
+  const [selectedModel, setSelectedModel] = useState("Qwen3.5-9B-MLX-4bit");
 
   //  Step 1 
   const [questions, setQuestions] = useState([]);
