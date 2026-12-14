@@ -39,7 +39,9 @@ from services.pdf_extraction_service import (
 # Context windows (tokens) of the Kiste models, matched by model id prefix.
 MODEL_CONTEXT = {
     "Qwen3.6": 262_144,
+    "Qwen3.5": 262_144,
     "DeepSeek-V4": 1_000_000,
+    "Ministral": 262_144,
     "gpt-oss": 131_072,
     "gemma-4": 262_144,
     "Hunyuan": 32_768,

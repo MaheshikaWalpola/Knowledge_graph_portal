@@ -125,7 +125,9 @@ class FakeLLM:
         self.reply, self.returned_model, self.error = reply, returned_model, error
         self.calls = []
 
-    def _call_kiste_meta(self, messages, json_mode=False, temperature=0.7, model_override=None, reasoning_effort=None):
+    def _call_kiste_meta(self, messages, json_mode=False, temperature=0.7, model_override=None, reasoning_effort=None,
+                         kiste_options=None):
+        self.kiste_options = kiste_options
         self.calls.append({"messages": messages, "temperature": temperature, "model": model_override})
         if self.error:
             raise self.error
@@ -313,6 +315,27 @@ class TestGenerationHook(unittest.TestCase):
         fixed2_id = ValidationService._log_repair("me@example.org", None, 0, "rule", VALID_SHAPE, None)
         self.assertEqual(genlog.get_generation(fixed2_id)["repair_of"], raw["generation_id"])
         self.assertIsNone(ValidationService._log_repair("me@example.org", None, 0, "unknown rule", VALID_SHAPE, None))
+
+
+class TestShapeGenerationKisteOptions(unittest.TestCase):
+    """Shape generation sends the Kiste options for a Kiste model and none for a cloud model."""
+
+    def _options_for(self, model):
+        llm = FakeLLM()
+        service = ValidationService.__new__(ValidationService)
+        service.llm = llm
+        run_generation(service, ["Every pressure value must be at least 0"], model, None)
+        return llm.kiste_options
+
+    def test_qwen_shape_generation_limits_output_and_switches_thinking_off(self):
+        self.assertEqual(self._options_for("Qwen3.5-9B-MLX-4bit"),
+                         {"max_tokens": 4000, "chat_template_kwargs": {"enable_thinking": False}})
+
+    def test_other_kiste_models_keep_their_thinking(self):
+        self.assertEqual(self._options_for("gemma-4-26B-A4B-it-QAT-MLX-4bit"), {"max_tokens": 4000})
+
+    def test_cloud_shape_generation_sends_no_kiste_options(self):
+        self.assertIsNone(self._options_for("anthropic/claude-opus-5-5"))
 
 
 if __name__ == "__main__":

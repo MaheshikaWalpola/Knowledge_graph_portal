@@ -50,7 +50,7 @@ export default function InstanceGenerationWorkflow() {
   const [generatedInstance, setGeneratedInstance] = useState(null);
 
   // AI Model selection
-  const [selectedModel, setSelectedModel] = useState("Qwen3.6-35B-A3B-MLX-8bit");
+  const [selectedModel, setSelectedModel] = useState("Qwen3.5-9B-MLX-4bit");
 
   // Skip review dialog
   const [skipReviewDialog, setSkipReviewDialog] = useState(false);

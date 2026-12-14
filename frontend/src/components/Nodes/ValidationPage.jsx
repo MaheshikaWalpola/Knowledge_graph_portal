@@ -179,7 +179,7 @@ export default function ValidationPage({ user: propUser, onOpenAuth }) {
   const [aiContextPrompt, setAiContextPrompt] = useState("");
   const [numQuestions, setNumQuestions] = useState(10);
   const [manualQuestionsText, setManualQuestionsText] = useState("");
-  const [selectedModel, setSelectedModel] = useState("Qwen3.6-35B-A3B-MLX-8bit");
+  const [selectedModel, setSelectedModel] = useState("Qwen3.5-9B-MLX-4bit");
 
   //  Step 1 
   const [questions, setQuestions] = useState([]);
@@ -854,7 +854,10 @@ export default function ValidationPage({ user: propUser, onOpenAuth }) {
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.setAttribute("download", `validation_report_${new Date().toISOString().slice(0, 10)}.pdf`);
+      // e.g. validation_report_anthropic-claude-opus-5-5_2026-12-10.pdf: the model the rules came from
+      const modelTag = String(reportData.model || selectedModel || "").replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "");
+      const fileName = ["validation_report", modelTag, new Date().toISOString().slice(0, 10)].filter(Boolean).join("_") + ".pdf";
+      link.setAttribute("download", fileName);
       document.body.appendChild(link);
       link.click();
       setTimeout(() => {
