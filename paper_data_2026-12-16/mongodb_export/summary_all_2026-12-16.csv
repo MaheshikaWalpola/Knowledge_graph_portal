@@ -1,0 +1,13 @@
+﻿model_id,model_id_returned,provider,run_index,rows,statements,parse_ok,shacl_valid,errors,parse_ok_rate,shacl_valid_rate_of_parsed,mean_duration_ms
+DeepSeek-V4-Flash-0731-MXFP4-MLX,DeepSeek-V4-Flash-0731-MXFP4-MLX,kiste,,20,20,19,19,1,0.95,1.0,225365
+DeepSeek-V4.1-Flash-1017-oQ4e-mtp,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,kiste,,20,20,19,19,1,0.95,1.0,140545
+Qwen3.5-9B-MLX-4bit,Qwen3.5-9B-MLX-4bit,kiste,,55,20,34,33,22,0.6182,0.9706,178765
+Qwen3.6-35B-A3B-MLX-8bit,Qwen3.6-35B-A3B-MLX-8bit,kiste,,110,30,109,104,6,0.9909,0.9541,67604
+anthropic/claude-haiku-5-5,claude-haiku-5-5,anthropic,,60,20,59,59,1,0.9833,1.0,5509
+anthropic/claude-opus-5-5,claude-opus-5-5,anthropic,,170,55,159,159,11,0.9353,1.0,11631
+anthropic/claude-sonnet-5-5,claude-sonnet-5-5,anthropic,,70,30,70,70,0,1.0,1.0,8276
+gemma-4-26B-A4B-it-QAT-MLX-4bit,gemma-4-26B-A4B-it-QAT-MLX-4bit,kiste,,120,20,120,120,0,1.0,1.0,42970
+gpt-oss-120b-MXFP4-Q8,gpt-oss-120b-MXFP4-Q8,kiste,,20,20,19,19,1,0.95,1.0,59747
+openai/gpt-5.4,gpt-5.4-2026-03-05,openai,,20,20,20,20,0,1.0,1.0,7064
+openai/gpt-5.5,gpt-5.5-2026-04-23,openai,,60,20,60,60,0,1.0,1.0,15514
+TOTAL,DeepSeek-V4-Flash-0731-MXFP4-MLX | DeepSeek-V4.1-Flash-1017-oQ4e-mtp | Qwen3.5-9B-MLX-4bit | Qwen3.6-35B-A3B-MLX-8bit | claude-haiku-5-5 | claude-opus-5-5 | claude-sonnet-5-5 | gemma-4-26B-A4B-it-QAT-MLX-4bit | gpt-5.4-2026-03-05 | gpt-5.5-2026-04-23 | gpt-oss-120b-MXFP4-Q8,anthropic | kiste | openai,,725,75,688,682,43,0.949,0.9913,48134

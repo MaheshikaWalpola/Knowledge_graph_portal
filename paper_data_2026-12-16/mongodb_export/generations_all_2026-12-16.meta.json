@@ -1,0 +1,26 @@
+{
+  "script": "export_generations.py",
+  "run_date": "2026-12-15T23:20:26+00:00",
+  "database": "KG_Portal",
+  "collection": "shacl_generations",
+  "runs_collection": "validation_runs",
+  "filter": {},
+  "since": null,
+  "until": null,
+  "rows_total": 877,
+  "rows_raw": 725,
+  "rows_repaired": 152,
+  "rows_runs": 110,
+  "expected_raw_rows": 825,
+  "problems": {
+    "duplicate": 151
+  },
+  "expect": null,
+  "files": {
+    "generations_all_2026-12-16.json": "99a79ada2f498c9ff3ac266939b1659df2d524fa272e108e58d2df5e306375ca",
+    "generations_all_2026-12-16.csv": "f9d3bd70e7731b55def4c0cb50e60feba366afdc5bbdd46f97723446b87c9a37",
+    "summary_all_2026-12-16.csv": "9d081f30528583991eeb88588f2fc4354537eaf2c34ad03de5431784fecdae17",
+    "problems_all_2026-12-16.csv": "4792a072547418dc9df06d664c8edac4554d76c5ea34710bc2cbf9aa7a9d39b5",
+    "runs_all_2026-12-16.json": "06db8bcb727dac32d199a6058c0553004edaa72903e90b99aa101d797cb22802"
+  }
+}
