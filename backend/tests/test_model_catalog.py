@@ -27,7 +27,8 @@ class TestCatalogFile(unittest.TestCase):
         for e in entries:
             self.assertEqual(e["host"], "kiste" if e["provider"] == "kiste" else "api", e["id"])
         excluded = {e["id"] for e in entries if not e["include_in_study"]}
-        self.assertEqual(excluded, {"Hunyuan-MT-7B-8bit", "Ministral-3-8B-Instruct-2512-4bit", "Phi-3-mini-4k-instruct-mlx", "claude-haiku-5-5"})
+        self.assertEqual(excluded, {"Qwen3.5-9B-MLX-4bit", "Hunyuan-MT-7B-8bit", "Ministral-3-8B-Instruct-2512-4bit", "Phi-3-mini-4k-instruct-mlx",
+                                    "claude-haiku-5-5"})
 
     def test_model_value_matches_the_form_field_format(self):
         self.assertEqual(mc.model_value("kiste", "Qwen3.5-9B-MLX-4bit"), "Qwen3.5-9B-MLX-4bit")

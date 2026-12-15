@@ -14,12 +14,20 @@ exclude:
 
 models:
   # --- Kiste (TU Chemnitz server) ---
+  - id: Qwen3.6-35B-A3B-MLX-8bit
+    label: Qwen 3.6 35B
+    provider: kiste
+    host: kiste
+    include_in_study: true
+    description: Best for general-purpose matching tasks
+    context_window: 262K
+
   - id: Qwen3.5-9B-MLX-4bit
     label: Qwen 3.5 9B
     provider: kiste
     host: kiste
-    include_in_study: true
-    description: Best for general-purpose matching tasks (replaces Qwen 3.6 35B, which Kiste no longer hosts)
+    include_in_study: false   # too small for SHACL shapes: most of its shapes fail verification
+    description: Small and fast Qwen build; too small for SHACL shapes
     context_window: 262K
 
   - id: DeepSeek-V4.1-Flash-1017-oQ4e-mtp
