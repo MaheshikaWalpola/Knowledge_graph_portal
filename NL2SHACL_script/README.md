@@ -14,7 +14,6 @@ They call no language model, and they only read MongoDB and GraphDB. Results go 
 | `run_shapes_on_graph.py` | Runs every generated shape on a local copy of the graph with pySHACL. | `graph_runs.jsonl`, `flagged_nodes/` |
 | `build_shape_table.py` | Joins the logs, the reference results, the graph results and the portal's PDF reports. | `shape_table.csv`, `run_table.csv` |
 | `export_mongodb.py` | Exports the generated shapes and the timing log, without e-mail addresses. | `runs.csv`, `shapes.csv/.json`, `timing_log.csv/.json` |
-| `export_generations.py` | Earlier export with filters by date, model and tag. Use it with `--no-email`. | `generations_*`, `summary_*` |
 
 ## How to run
 
