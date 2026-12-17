@@ -1,0 +1,42 @@
+Runs: 14, shapes: 280
+Agree, all questions: 215 of 280 (77%, interval 59% to 91%)
+Agree, satisfied questions (1-13): 144 of 182 (79%, interval 59% to 95%)
+Agree, violated questions (14-20): 71 of 98 (72%, interval 43% to 98%)
+Agree, violated questions without 16 and 18, where every node violates: 45 of 70 (64%, interval 27% to 100%)
+Work on the planted violation (1-13): 152 of 182 (84%, interval 74% to 92%)
+Agree, and for 1-13 also work on the planted violation: 205 of 280 (73%, interval 56% to 88%)
+Agree on the graph but miss the planted violation: 10 of 144
+Stopped by the time limit: 17; of these work on the planted violation: 17
+Pass all static checks and agree: 213 of 267 (80%, interval 63% to 93%)
+Fail a static check and agree: 2 of 13
+Verified and agree: 55 of 58 (95%, interval 85% to 100%); violated questions only: 17 of 20 (85%, interval 62% to 100%)
+Run, reach a node and do not agree: 32; flag nothing: 12; as many nodes as expected, but other ones: 0
+Over-flagging shapes, flagged nodes as share of the nodes in scope:
+  question 11: 100.0% (4 shapes)
+  question 12: 100.0% (1 shapes)
+  question 13: 100.0% (2 shapes)
+  question 17: 99.5% (10 shapes)
+  question 19: 100.0% (2 shapes)
+  question 8: 15.2% (1 shapes)
+Runs and reaches a node, and agrees: 215 of 247 (87%, interval 73% to 97%)
+Also flags something only if the graph violates the question, and agrees: 215 of 227 (95%, interval 84% to 100%)
+Commercial models agree: 131 of 160 (82%, interval 64% to 96%); work on the planted violation: 100 of 104 (96%, interval 90% to 100%)
+Open-weight models agree: 84 of 120 (70%, interval 51% to 87%); work on the planted violation: 52 of 78 (67%, interval 50% to 83%)
+Same outcome in both runs: 130 of 140
+Disagreements in questions 4, 10, 17 and 19: 52 of 65
+Agree in the other sixteen questions: 211 of 224
+Accepted repairs on the graph, before -> after (64):
+  agrees -> agrees: 43
+  misses -> misses: 5
+  agrees -> over-flags: 4
+  over-flags -> over-flags: 3
+  not evaluated -> not evaluated: 3
+  not evaluated -> agrees: 3
+  agrees -> vacuous: 2
+  agrees -> misses: 1
+Accepted repairs on the planted violations, before -> after:
+  works -> works: 32
+  works -> misses: 5
+  works -> over-flags: 3
+  misses -> works: 1
+  works -> vacuous: 1

@@ -2,6 +2,8 @@
 and one hand-readable SPARQL reference query per question. Every query returns the violating nodes as ?n.
 {G} is the instance graph and {S} the ontology graph."""
 
+SCHEMA = "CMPO_V2_682677"      # the workspace of the study; runs on other graphs cannot be compared
+
 QUESTIONS = [
     "Does every observation have exactly one sosa:observedProperty?",
     "Is every observed property a declared cmpo:CMPParameter subclass?",

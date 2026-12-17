@@ -1,0 +1,180 @@
+# Question 5: Does the observation's wafer equal the input wafer of its step?
+# Planted test data, not real measurements.
+# Planted fault: sosa:hasFeatureOfInterest of inst:obs_990105002_B_00520_CenterAirBagPressure
+#   healthy: inst:wafer_990105002
+#   planted: inst:wafer_990105003
+
+@prefix cmpo: <https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo#> .
+@prefix inst: <https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+inst:machine_2
+    a cmpo:Tool ;
+    cmpo:toolId "2" .
+
+inst:chamber_4
+    a cmpo:Chamber ;
+    cmpo:chamberNumber "4"^^xsd:integer .
+
+inst:wafer_990105001
+    a cmpo:Wafer ;
+    cmpo:hasWaferId "990105001" .
+
+inst:step_B_990105001
+    a cmpo:PolishingStep ;
+    cmpo:stageLabel "B" ;
+    cmpo:executedOn inst:machine_2 ;
+    cmpo:hasInput inst:wafer_990105001 ;
+    cmpo:hasOutput inst:wafer_990105001 .
+
+inst:obs_990105001_B_00500_CenterAirBagPressure
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:CenterAirBagPressure ;
+    sosa:hasSimpleResult "43.2"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990105001 ;
+    cmpo:duringStep inst:step_B_990105001 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-13T14:36:40+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482251000.667"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990105001_B_00500_DressingWaterStatus
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:DressingWaterStatus ;
+    sosa:hasSimpleResult "1.0"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990105001 ;
+    cmpo:duringStep inst:step_B_990105001 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-13T14:36:40+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482251000.667"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990105001_B_00080_SlurryPH
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:SlurryPH ;
+    sosa:hasSimpleResult "10.3"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990105001 ;
+    cmpo:duringStep inst:step_B_990105001 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-13T14:36:40+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482251000.667"^^xsd:decimal .
+
+inst:obs_990105001_B_00100_AvgRemovalRate
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:AverageRemovalRate ;
+    sosa:hasSimpleResult "89.9"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990105001 ;
+    cmpo:duringStep inst:step_B_990105001 ;
+    cmpo:madeOnPlatform inst:machine_2 .
+
+inst:wafer_990105002
+    a cmpo:Wafer ;
+    cmpo:hasWaferId "990105002" .
+
+inst:step_B_990105002
+    a cmpo:PolishingStep ;
+    cmpo:stageLabel "B" ;
+    cmpo:executedOn inst:machine_2 ;
+    cmpo:hasInput inst:wafer_990105002 ;
+    cmpo:hasOutput inst:wafer_990105002 .
+
+inst:obs_990105002_B_00520_CenterAirBagPressure
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:CenterAirBagPressure ;
+    sosa:hasSimpleResult "43.2"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990105003 ;
+    cmpo:duringStep inst:step_B_990105002 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-13T14:53:20+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482252000.667"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990105002_B_00520_DressingWaterStatus
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:DressingWaterStatus ;
+    sosa:hasSimpleResult "1.0"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990105002 ;
+    cmpo:duringStep inst:step_B_990105002 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-13T14:53:20+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482252000.667"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990105002_B_00100_SlurryPH
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:SlurryPH ;
+    sosa:hasSimpleResult "10.3"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990105002 ;
+    cmpo:duringStep inst:step_B_990105002 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-13T14:53:20+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482252000.667"^^xsd:decimal .
+
+inst:obs_990105002_B_00120_AvgRemovalRate
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:AverageRemovalRate ;
+    sosa:hasSimpleResult "89.9"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990105002 ;
+    cmpo:duringStep inst:step_B_990105002 ;
+    cmpo:madeOnPlatform inst:machine_2 .
+
+inst:wafer_990105003
+    a cmpo:Wafer ;
+    cmpo:hasWaferId "990105003" .
+
+inst:step_B_990105003
+    a cmpo:PolishingStep ;
+    cmpo:stageLabel "B" ;
+    cmpo:executedOn inst:machine_2 ;
+    cmpo:hasInput inst:wafer_990105003 ;
+    cmpo:hasOutput inst:wafer_990105003 .
+
+inst:obs_990105003_B_00540_CenterAirBagPressure
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:CenterAirBagPressure ;
+    sosa:hasSimpleResult "43.2"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990105003 ;
+    cmpo:duringStep inst:step_B_990105003 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-13T15:10:00+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482253000.667"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990105003_B_00540_DressingWaterStatus
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:DressingWaterStatus ;
+    sosa:hasSimpleResult "1.0"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990105003 ;
+    cmpo:duringStep inst:step_B_990105003 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-13T15:10:00+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482253000.667"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990105003_B_00120_SlurryPH
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:SlurryPH ;
+    sosa:hasSimpleResult "10.3"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990105003 ;
+    cmpo:duringStep inst:step_B_990105003 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-13T15:10:00+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482253000.667"^^xsd:decimal .
+
+inst:obs_990105003_B_00140_AvgRemovalRate
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:AverageRemovalRate ;
+    sosa:hasSimpleResult "89.9"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990105003 ;
+    cmpo:duringStep inst:step_B_990105003 ;
+    cmpo:madeOnPlatform inst:machine_2 .

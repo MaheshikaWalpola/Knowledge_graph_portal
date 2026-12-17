@@ -30,7 +30,7 @@ from pymongo import MongoClient  # noqa: E402
 from pyshacl import validate  # noqa: E402
 from rdflib import RDF, RDFS, BNode, Graph, Literal, Namespace, URIRef  # noqa: E402
 from check_expected_results import find_graphs, select  # noqa: E402
-from questions import QUESTIONS  # noqa: E402
+from questions import QUESTIONS, SCHEMA  # noqa: E402
 from services.shacl_verifier import shacl_structure_problem, unsupported_sparql_clauses  # noqa: E402
 from services.shape_text import parse_shape  # noqa: E402
 from services.validation_service import QueryTimeout, _query_deadline  # noqa: E402
@@ -51,10 +51,10 @@ def shape_hash(ttl):
 
 
 def load_rows():
-    """All logged shapes of the rounds that used exactly the twenty questions. Read only."""
+    """All logged shapes of the rounds that used exactly the twenty questions on the graph of the study. Read only."""
     db = MongoClient(os.environ["MONGODB_URI"])[os.environ["MONGODB_DB"]]
     rounds = {}
-    for r in db.shacl_generations.find({}, {"user_email": 0}):
+    for r in db.shacl_generations.find({"schema_id": SCHEMA}, {"user_email": 0}):
         rounds.setdefault(r["round_id"], []).append(r)
     keep = [rs for rs in rounds.values() if {r["statement_text"] for r in rs if r["stage"] == "raw"} == set(QUESTIONS)]
     runs = {}
@@ -168,7 +168,7 @@ def run_shape(g, ttl, limit):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--out", required=True)
-    p.add_argument("--schema", default="CMPO_V2_682677")
+    p.add_argument("--schema", default=SCHEMA)
     p.add_argument("--graph-cache", help="file to keep a local copy of the graph in (do not commit it)")
     p.add_argument("--timeout", type=float, default=600, help="seconds per query; the portal uses 600")
     p.add_argument("--limit", type=int, help="stop after this many shapes (for a test)")

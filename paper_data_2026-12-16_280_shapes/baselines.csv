@@ -1,0 +1,5 @@
+﻿check,right_means,n,pass_right,pass_not,fail_right,fail_not,precision,recall
+Same nodes as the other run of the model,agrees,280,206,26,9,39,0.89,0.96
+Same nodes as the other run of the model,agrees and works on the planted violation,280,197,35,8,40,0.85,0.96
+Same nodes as most shapes of the other models,agrees,280,211,21,4,44,0.91,0.98
+Same nodes as most shapes of the other models,agrees and works on the planted violation,280,202,30,3,45,0.87,0.99

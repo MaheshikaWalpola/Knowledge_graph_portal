@@ -46,3 +46,15 @@ dist-ssr
 example_datasheets
 samples.zip
 samples
+
+# ---- Paper: stays on this machine ----
+# Draft of the paper (LaTeX folder, PDF, zip)
+/ESWC2027*
+# Copy for the anonymous repository; it must not appear next to our names
+/anonymous_supplement*
+# Local copies of the graph and the check sheet for the experts
+instance_graph*.nt.gz
+graph*.pkl
+reference_query_check_sheet*
+# Word lock files
+~$*

@@ -1,0 +1,318 @@
+# Question 10: Does any usage counter decrease within a step?
+# Planted test data, not real measurements.
+# Planted fault: sosa:hasSimpleResult of inst:obs_990110002_B_00523_UsageOfBackingFilm
+#   healthy: "3145.0"^^xsd:float
+#   planted: "3117.5"^^xsd:float
+
+@prefix cmpo: <https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo#> .
+@prefix inst: <https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+inst:machine_2
+    a cmpo:Tool ;
+    cmpo:toolId "2" .
+
+inst:chamber_4
+    a cmpo:Chamber ;
+    cmpo:chamberNumber "4"^^xsd:integer .
+
+inst:wafer_990110001
+    a cmpo:Wafer ;
+    cmpo:hasWaferId "990110001" .
+
+inst:step_B_990110001
+    a cmpo:PolishingStep ;
+    cmpo:stageLabel "B" ;
+    cmpo:executedOn inst:machine_2 ;
+    cmpo:hasInput inst:wafer_990110001 ;
+    cmpo:hasOutput inst:wafer_990110001 .
+
+inst:obs_990110001_B_00500_CenterAirBagPressure
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:CenterAirBagPressure ;
+    sosa:hasSimpleResult "43.2"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110001 ;
+    cmpo:duringStep inst:step_B_990110001 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:30:00+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482301000.667"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990110001_B_00500_DressingWaterStatus
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:DressingWaterStatus ;
+    sosa:hasSimpleResult "1.0"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110001 ;
+    cmpo:duringStep inst:step_B_990110001 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:30:00+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482301000.667"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990110001_B_00080_SlurryPH
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:SlurryPH ;
+    sosa:hasSimpleResult "10.3"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110001 ;
+    cmpo:duringStep inst:step_B_990110001 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:30:00+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482301000.667"^^xsd:decimal .
+
+inst:obs_990110001_B_00500_UsageOfBackingFilm
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:BackingFilmUsage ;
+    sosa:hasSimpleResult "3100.0"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110001 ;
+    cmpo:duringStep inst:step_B_990110001 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:30:00+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482301000.667"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990110001_B_00501_UsageOfBackingFilm
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:BackingFilmUsage ;
+    sosa:hasSimpleResult "3102.5"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110001 ;
+    cmpo:duringStep inst:step_B_990110001 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:31:00+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482301060.0"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990110001_B_00502_UsageOfBackingFilm
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:BackingFilmUsage ;
+    sosa:hasSimpleResult "3105.0"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110001 ;
+    cmpo:duringStep inst:step_B_990110001 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:32:00+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482301120.333"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990110001_B_00503_UsageOfBackingFilm
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:BackingFilmUsage ;
+    sosa:hasSimpleResult "3107.5"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110001 ;
+    cmpo:duringStep inst:step_B_990110001 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:33:00+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482301180.667"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990110001_B_00500_UsageOfDresser
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:DresserUsage ;
+    sosa:hasSimpleResult "762.2"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110001 ;
+    cmpo:duringStep inst:step_B_990110001 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:30:00+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482301000.667"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990110001_B_00501_UsageOfDresser
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:DresserUsage ;
+    sosa:hasSimpleResult "762.5"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110001 ;
+    cmpo:duringStep inst:step_B_990110001 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:31:00+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482301060.0"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990110001_B_00502_UsageOfDresser
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:DresserUsage ;
+    sosa:hasSimpleResult "762.8"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110001 ;
+    cmpo:duringStep inst:step_B_990110001 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:32:00+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482301120.333"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990110001_B_00503_UsageOfDresser
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:DresserUsage ;
+    sosa:hasSimpleResult "763.1"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110001 ;
+    cmpo:duringStep inst:step_B_990110001 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:33:00+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482301180.667"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990110001_B_00100_AvgRemovalRate
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:AverageRemovalRate ;
+    sosa:hasSimpleResult "89.9"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110001 ;
+    cmpo:duringStep inst:step_B_990110001 ;
+    cmpo:madeOnPlatform inst:machine_2 .
+
+inst:wafer_990110002
+    a cmpo:Wafer ;
+    cmpo:hasWaferId "990110002" .
+
+inst:step_B_990110002
+    a cmpo:PolishingStep ;
+    cmpo:stageLabel "B" ;
+    cmpo:executedOn inst:machine_2 ;
+    cmpo:hasInput inst:wafer_990110002 ;
+    cmpo:hasOutput inst:wafer_990110002 .
+
+inst:obs_990110002_B_00520_CenterAirBagPressure
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:CenterAirBagPressure ;
+    sosa:hasSimpleResult "43.2"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110002 ;
+    cmpo:duringStep inst:step_B_990110002 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:46:40+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482302000.667"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990110002_B_00520_DressingWaterStatus
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:DressingWaterStatus ;
+    sosa:hasSimpleResult "1.0"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110002 ;
+    cmpo:duringStep inst:step_B_990110002 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:46:40+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482302000.667"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990110002_B_00100_SlurryPH
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:SlurryPH ;
+    sosa:hasSimpleResult "10.3"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110002 ;
+    cmpo:duringStep inst:step_B_990110002 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:46:40+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482302000.667"^^xsd:decimal .
+
+inst:obs_990110002_B_00520_UsageOfBackingFilm
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:BackingFilmUsage ;
+    sosa:hasSimpleResult "3137.5"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110002 ;
+    cmpo:duringStep inst:step_B_990110002 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:46:40+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482302000.667"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990110002_B_00521_UsageOfBackingFilm
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:BackingFilmUsage ;
+    sosa:hasSimpleResult "3140.0"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110002 ;
+    cmpo:duringStep inst:step_B_990110002 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:47:40+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482302060.0"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990110002_B_00522_UsageOfBackingFilm
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:BackingFilmUsage ;
+    sosa:hasSimpleResult "3142.5"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110002 ;
+    cmpo:duringStep inst:step_B_990110002 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:48:40+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482302120.333"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990110002_B_00523_UsageOfBackingFilm
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:BackingFilmUsage ;
+    sosa:hasSimpleResult "3117.5"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110002 ;
+    cmpo:duringStep inst:step_B_990110002 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:49:40+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482302180.667"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990110002_B_00520_UsageOfDresser
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:DresserUsage ;
+    sosa:hasSimpleResult "763.4"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110002 ;
+    cmpo:duringStep inst:step_B_990110002 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:46:40+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482302000.667"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990110002_B_00521_UsageOfDresser
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:DresserUsage ;
+    sosa:hasSimpleResult "763.7"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110002 ;
+    cmpo:duringStep inst:step_B_990110002 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:47:40+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482302060.0"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990110002_B_00522_UsageOfDresser
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:DresserUsage ;
+    sosa:hasSimpleResult "764.0"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110002 ;
+    cmpo:duringStep inst:step_B_990110002 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:48:40+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482302120.333"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990110002_B_00523_UsageOfDresser
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:DresserUsage ;
+    sosa:hasSimpleResult "764.3"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110002 ;
+    cmpo:duringStep inst:step_B_990110002 ;
+    cmpo:madeOnPlatform inst:machine_2 ;
+    cmpo:madeOnPlatform inst:chamber_4 ;
+    sosa:resultTime "1985-04-14T04:49:40+00:00"^^xsd:dateTime ;
+    cmpo:rawTimestamp "482302180.667"^^xsd:decimal ;
+    cmpo:machineDataId "4"^^xsd:integer .
+
+inst:obs_990110002_B_00120_AvgRemovalRate
+    a cmpo:CMPObservation ;
+    sosa:observedProperty cmpo:AverageRemovalRate ;
+    sosa:hasSimpleResult "89.9"^^xsd:float ;
+    sosa:hasFeatureOfInterest inst:wafer_990110002 ;
+    cmpo:duringStep inst:step_B_990110002 ;
+    cmpo:madeOnPlatform inst:machine_2 .

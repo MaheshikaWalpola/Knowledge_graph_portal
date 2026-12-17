@@ -1,0 +1,10 @@
+﻿check,n,pass_agrees,pass_not,fail_agrees,fail_not,precision,recall
+RDF syntax,280,213,61,2,4,0.78,0.99
+SHACL meta-shapes,280,213,59,2,6,0.78,0.99
+Grounding,276,215,56,0,5,0.79,1.00
+All static checks,280,213,54,2,11,0.80,0.99
+Verifier verified,263,55,3,155,50,0.95,0.26
+  satisfied questions,166,38,0,102,26,1.00,0.27
+  violated questions,97,17,3,53,24,0.85,0.24
+On the graph: runs and reaches a node,280,215,32,0,33,0.87,1.00
+On the graph: and flags something only if it should,280,215,12,0,53,0.95,1.00

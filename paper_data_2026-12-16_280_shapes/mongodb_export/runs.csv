@@ -1,0 +1,34 @@
+﻿model,prompt_version,date_utc,exported,complete,reason,raw_shapes,repaired_shapes,parse,valid_shacl,round_id
+anthropic/claude-opus-5-5,p4,2026-11-24T10:51,yes,yes,,20,7,19,19,2bb5881c-3397-4ef4-aa7c-ee73bf194fbe
+openai/gpt-5.5,p5,2026-12-08T08:47,yes,yes,,20,11,20,20,e21fb73d-4c80-4a42-98e3-d52b2c7c1314
+Qwen3.6-35B-A3B-MLX-8bit,p5,2026-12-08T09:38,no,no,validation has no totals,20,1,20,19,76af2287-69de-4d91-a3c2-145acbd69738
+Qwen3.6-35B-A3B-MLX-8bit,p5,2026-12-08T12:47,no,no,validation has no totals,20,1,20,18,f61bb71b-43b2-4a9b-beb4-0e3c577a9c8d
+Qwen3.6-35B-A3B-MLX-8bit,p6,2026-12-10T12:47,yes,yes,,20,1,20,20,97234891-5542-43d2-8f4e-18e342f327c4
+anthropic/claude-sonnet-5-5,p6,2026-12-10T14:19,yes,yes,,20,9,20,20,cb1fc00e-69ab-49fd-9c95-b1e0201a1b49
+anthropic/claude-haiku-5-5,p6,2026-12-10T15:21,yes,yes,,20,5,20,20,5d480353-dff4-436d-95ed-c2e3c8ce94ab
+openai/gpt-5.4,p6,2026-12-10T16:10,yes,yes,,20,4,20,20,b395b8f5-c8d3-48f6-bdf9-6541a5f44910
+DeepSeek-V4-Flash-0731-MXFP4-MLX,p6,2026-12-10T17:16,yes,yes,,20,7,19,19,3d100148-c828-443d-a160-61e70e7ae954
+gpt-oss-120b-MXFP4-Q8,p6,2026-12-10T19:22,yes,yes,,20,1,19,19,72345698-94b3-4d6a-996c-2f2d963aebc6
+gemma-4-26B-A4B-it-QAT-MLX-4bit,p6,2026-12-10T20:50,no,no,validation not run,20,1,20,20,0234dc32-9c3e-45e6-8cf6-a5e15a252830
+gemma-4-26B-A4B-it-QAT-MLX-4bit,p6,2026-12-10T22:28,no,no,validation has no totals,20,3,20,20,65ece7c0-1969-45e8-8cb1-f0593bb0ce06
+gemma-4-26B-A4B-it-QAT-MLX-4bit,p7,2026-12-10T23:42,yes,yes,,20,1,20,20,c5287d65-d5c7-41be-b68d-5615434c67fd
+anthropic/claude-opus-5-5,p7,2026-12-11T00:26,yes,yes,,20,4,20,20,a6d70ec3-e448-4432-8075-0f7a7475747a
+anthropic/claude-opus-5-5,p7,2026-12-14T14:20,yes,yes,,20,3,18,18,67839b79-892b-4e3e-87cb-8e67597d85cb
+anthropic/claude-opus-5-5,p7,2026-12-14T16:05,yes,yes,,20,5,19,19,31e72ad1-81fe-428d-ae35-0ce28566c4dd
+gemma-4-26B-A4B-it-QAT-MLX-4bit,p7,2026-12-14T17:33,no,no,verification aborted; validation not run,20,0,20,20,6b5dd944-0ea0-4e87-8b98-5eb9d8f9376d
+Qwen3.5-9B-MLX-4bit,p7,2026-12-14T20:00,no,no,verification aborted; validation not run,20,0,13,13,55e0541b-29bf-4aef-9408-86a33c69c3b0
+Qwen3.5-9B-MLX-4bit,p7,2026-12-14T20:37,no,no,validation not run,20,0,14,13,0fda4ae7-288d-4276-ae5d-7966f9237091
+gemma-4-26B-A4B-it-QAT-MLX-4bit,p7,2026-12-14T21:06,yes,yes,,20,2,20,20,3ab00500-b742-4c56-b785-8786886992d5
+anthropic/claude-opus-5-5,p7,2026-12-14T21:54,yes,yes,,20,6,18,18,c68a6071-addb-4499-97df-1ed69514721a
+openai/gpt-5.5,p7,2026-12-14T22:47,yes,yes,,20,9,20,20,df93f268-83ad-4286-b16e-f3241e6a57a8
+Qwen3.6-35B-A3B-MLX-8bit,p7,2026-12-15T14:54,yes,yes,,20,2,20,19,30a5139a-49e7-4014-a3f5-a550e6237aab
+anthropic/claude-sonnet-5-5,p7,2026-12-15T15:41,yes,yes,,20,14,20,20,d52355dd-d69f-4af7-ba51-9068b694da3f
+anthropic/claude-haiku-5-5,p7,2026-12-15T16:31,yes,yes,,20,6,20,20,56fdc695-6804-4b2e-86d9-46b1936bcf7c
+openai/gpt-5.5,p7,2026-12-15T17:11,yes,yes,,20,6,20,20,0314c5bb-214d-47ed-9dfc-dfc9e9bdebfe
+Qwen3.6-35B-A3B-MLX-8bit,p7,2026-12-15T17:54,yes,yes,,20,1,19,18,4f6ffcd9-069f-4ff0-a09c-ab050226b1ca
+gemma-4-26B-A4B-it-QAT-MLX-4bit,p7,2026-12-15T18:21,yes,yes,,20,0,20,20,28bb8eca-4e19-492c-85e4-102fd6fc404b
+anthropic/claude-sonnet-5-5,p7,2026-12-15T18:53,yes,yes,,20,9,20,20,f7316456-30a5-45c6-a1eb-0174281bfa27
+anthropic/claude-haiku-5-5,p7,2026-12-15T19:33,yes,yes,,20,5,19,19,c4bcaa24-b9b3-46e3-a619-2a37ffe0d17d
+DeepSeek-V4.1-Flash-1017-oQ4e-mtp,p7,2026-12-15T20:15,yes,yes,,20,1,19,19,d9e1f003-fd48-4078-a22a-f6cb6c2ab978
+DeepSeek-V4.1-Flash-1017-oQ4e-mtp,p7,2026-12-15T23:42,no,no,verification not run; validation not run,20,0,18,18,7f5bdc56-0c26-4249-8942-8be454c0a24c
+DeepSeek-V4.1-Flash-1017-oQ4e-mtp,p7,2026-12-16T17:50,yes,yes,,20,1,19,19,f6d41e18-d6ba-49ad-a97e-d068eaf10213

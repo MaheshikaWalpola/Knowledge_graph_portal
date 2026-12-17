@@ -1,0 +1,9 @@
+﻿model,n,static,agrees,misses,over-flags,vacuous,not evaluated,agrees_violated_questions,works_on_planted_violation
+DeepSeek-V4.1-Flash-1017-oQ4e-mtp,40,38,30,2,3,0,5,10 of 14,24 of 26
+Qwen3.6-35B-A3B-MLX-8bit,40,34,28,0,4,1,7,10 of 14,15 of 26
+anthropic/claude-haiku-5-5,40,39,32,3,2,0,3,9 of 14,22 of 26
+anthropic/claude-opus-5-5,40,38,32,2,2,0,4,10 of 14,26 of 26
+anthropic/claude-sonnet-5-5,40,40,33,2,1,0,4,11 of 14,26 of 26
+gemma-4-26B-A4B-it-QAT-MLX-4bit,40,38,26,2,7,5,0,9 of 14,13 of 26
+openai/gpt-5.5,40,40,34,1,1,0,4,12 of 14,26 of 26
+All,280,267,215,12,20,6,27,71 of 98,152 of 182

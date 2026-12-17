@@ -1,0 +1,54 @@
+1. Node level, violated questions (14-20), mean over shapes
+  precision 0.88 (83 of 98 shapes flag a node), recall 0.85, F1 0.74, Jaccard 0.74, exact agreement 0.72
+  question 14: precision 1.00 (n=14), recall 1.00, F1 1.00, exact 1.00
+  question 15: precision 1.00 (n=14), recall 1.00, F1 1.00, exact 1.00
+  question 16: precision 1.00 (n=12), recall 0.86, F1 0.86, exact 0.86
+  question 17: precision 0.17 (n=12), recall 0.86, F1 0.14, exact 0.14
+  question 18: precision 1.00 (n=14), recall 1.00, F1 1.00, exact 1.00
+  question 19: precision 0.98 (n=3), recall 0.21, F1 0.21, exact 0.07
+  question 20: precision 1.00 (n=14), recall 1.00, F1 1.00, exact 1.00
+  F1 of the shapes that do not agree: question 16: 0.0000 (2), question 17: 0.0000 (2), question 17: 0.0003 (10), question 19: 0.0000 (11), question 19: 0.9869 (2)
+  shapes with F1 between 0.01 and 0.99 (exclusive): 2
+  wrongly flagged nodes of the 20 over-flagging shapes: 11 to 80195
+2. Shapes that do not agree
+  65: wrong nodes 32, no node reached 6, stopped by the time limit 17 (right on the small graph: 17), cannot be run 10
+  agree, among the shapes that give a result: 215 of 253 (85%, interval 71% to 95%)
+  upper estimate (agrees, or stopped by the time limit and works on the small graph): 232 of 280 (83%, interval 70% to 94%)
+  without the four questions about synthetic observations only (12, 13, 15, 16): 165 of 224 (74%, interval 53% to 92%)
+3. Same nodes as the other run of the model, and agrees: 206 of 232 (89%, interval 75% to 99%)
+  passes but does not agree, per question: {11: 4, 13: 2, 17: 8, 19: 12}
+3. Same nodes as most shapes of the other models, and agrees: 211 of 232 (91%, interval 77% to 100%)
+  passes but does not agree, per question: {17: 10, 19: 11}
+Repairs accepted by the verifier, and the result agrees: 46 of 64 (72%, interval 53% to 87%); also works on the planted violation: 41
+4. Two shapes for the same question that are both right have the same structure: 542 of 2364 ordered pairs (23%); mean over 17 questions 19%
+  shapes with an embedded query: 197 of 280
+5. Question 19 on a graph with one step that has a removal-rate observation and one step without observations
+  agrees: right under the weaker reading: 1
+  misses: flags []: 2
+  misses: right under the weaker reading: 9
+  over-flags: flags ['with', 'without']: 2
+6. Mutants: 667, faulty 277, harmless 390; {('faulty', 'count'): 30, ('faulty', 'datatype'): 30, ('faulty', 'limit'): 24, ('faulty', 'other value'): 193, ('harmless', 'count'): 19, ('harmless', 'limit'): 12, ('harmless', 'other value'): 359}
+  faulty mutants per question: {1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 3, 7: 6, 8: 10, 9: 16, 10: 30, 11: 30, 12: 12, 13: 20}
+  planted violation misses: {'none found, no false alarm': 10}
+  planted violation not evaluated: {'cannot be run': 8}
+  planted violation over-flags: {'none found, false alarms': 7}
+  planted violation vacuous: {'none found, no false alarm': 5}
+  planted violation works: {'all found, no false alarm': 147, 'some found, false alarms': 1, 'some found, no false alarm': 3, 'none found, false alarms': 1}
+  find every faulty mutant without a false alarm: 147 of 182 (81%, interval 69% to 92%)
+  agree on the graph and do so: 134 of 144 (93%, interval 85% to 99%)
+  agree on the graph and find no faulty mutant: 10
+  shapes that find some, but not all, or raise a false alarm: question 4 gpt-5.5: some found, false alarms (37%); question 10 gpt-5.5: some found, no false alarm (50%); question 4 claude-sonnet-5-5: some found, no false alarm (60%); question 10 DeepSeek-V4.1-Flash-1017-oQ4e-mtp: some found, no false alarm (50%)
+  agree, and for 1-13 also find every faulty mutant without a false alarm: 205 of 280 (73%, interval 56% to 88%)
+  agree, or stopped by the time limit and find every faulty mutant without a false alarm: 228 of 280 (81%, interval 68% to 93%)
+  the same if any flagged node counts as found (weaker rule): 147
+7. Embedded queries, 197 shapes on 13 small graphs, whole graph against per focus node: {'same': 2457, 'standard execution fails': 26, 'not evaluated': 78}
+  same result with at least one flagged node: 343
+  refused by the standard execution: 2 shapes, questions [7, 7]; agreeing shapes without them: 213
+  cannot be run in either way: 6 shapes, {'prefix not declared': 4, 'not valid Turtle': 2}
+  if the refused shapes count as not evaluated: agree 213 of 280 (76%, interval 59% to 90%); satisfied questions 142 of 182 (78%, interval 59% to 94%); agree and work 203 of 280 (72%, interval 55% to 87%)
+  on a sample of nodes of the real graph, cannot be run: 6 shapes, 0 nodes checked, flagged in the study 0, per focus node 0, expected 0
+  on a sample of nodes of the real graph, no focus node: 6 shapes, 0 nodes checked, flagged in the study 0, per focus node 0, expected 0
+  on a sample of nodes of the real graph, same: 166 shapes, 22422 nodes checked, flagged in the study 6022, per focus node 6022, expected 4518
+  on a sample of nodes of the real graph, standard execution fails: 2 shapes, 200 nodes checked, flagged in the study 0, per focus node 0, expected 0
+  on a sample of nodes of the real graph, stopped in the study: 17 shapes, 1700 nodes checked, flagged in the study 0, per focus node 24, expected 0
+  shapes stopped by the time limit: 0.06 to 1.94 s per focus node, so 1 to 43 hours for all 80,619 observations

@@ -2,7 +2,7 @@
 """
 The one export script for the portal's MongoDB logs. It only reads MongoDB and never writes e-mail addresses.
 
-Default: only runs that used the same 20 questions AND completed generation, verification and validation.
+Default: only runs on the graph of the study that used the same 20 questions AND completed generation, verification and validation.
 A run with poor shapes is kept; only unfinished runs are left out.
 
   python NL2SHACL_script/export_mongodb.py --out <new folder>                        complete runs, all prompt versions
@@ -26,7 +26,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from pymongo import MongoClient
 
-from questions import QUESTIONS
+from questions import QUESTIONS, SCHEMA
 
 STEPS = {"shacl_generation": "generation", "shacl_verification": "verification", "validation": "validation"}
 FIRST_COLUMNS = {
@@ -98,7 +98,7 @@ def main():
     for rid, rows in by_run.items():
         first, missing = rows[0], missing_parts(rows, steps[rid])
         raw = [r for r in rows if r["stage"] == "raw"]
-        if not args.all and ("other questions" in missing or args.prompt_version not in (None, first["prompt_version"])):
+        if not args.all and (first["schema_id"] != SCHEMA or "other questions" in missing or args.prompt_version not in (None, first["prompt_version"])):
             continue
         if args.all or not missing:
             keep.add(rid)

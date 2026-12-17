@@ -1,0 +1,281 @@
+﻿question_number,model_requested,unused_properties,outcome_on_graph,outcome_on_planted_violation,generation_id
+1,gemma-4-26B-A4B-it-QAT-MLX-4bit,,agrees,works,5887eecc-4c97-4f5c-8aa5-2629cf7b11dd
+2,gemma-4-26B-A4B-it-QAT-MLX-4bit,,agrees,works,e1b996ba-3054-4134-b05c-e1ab8a8d46d9
+3,gemma-4-26B-A4B-it-QAT-MLX-4bit,,agrees,works,83def94d-5c56-4372-abb5-8147b8a73cb8
+4,gemma-4-26B-A4B-it-QAT-MLX-4bit,,vacuous,vacuous,f81d73dc-f445-4492-87e5-59cf4c508d82
+5,gemma-4-26B-A4B-it-QAT-MLX-4bit,isStateOf,agrees,misses,0057ab16-6569-46f7-bada-4236b73fc849
+6,gemma-4-26B-A4B-it-QAT-MLX-4bit,,agrees,works,13381384-0f5f-4815-b944-31d8155b95cf
+7,gemma-4-26B-A4B-it-QAT-MLX-4bit,,agrees,works,4080734f-cda1-4263-9202-b1ba540e878d
+8,gemma-4-26B-A4B-it-QAT-MLX-4bit,hasToolComponent,agrees,misses,9dd37969-6394-43d8-bf29-965b81bb8550
+9,gemma-4-26B-A4B-it-QAT-MLX-4bit,,agrees,works,c3f304e2-86f0-475f-8141-b8176581f639
+10,gemma-4-26B-A4B-it-QAT-MLX-4bit,,vacuous,vacuous,98daf856-c5bf-4e11-831e-29a03e0a3ab3
+11,gemma-4-26B-A4B-it-QAT-MLX-4bit,,over-flags,over-flags,a3272fca-ba99-4ffc-98f9-88afdee4b85a
+12,gemma-4-26B-A4B-it-QAT-MLX-4bit,,over-flags,over-flags,4c902d5d-944b-452f-b54e-fb206b6fd21a
+13,gemma-4-26B-A4B-it-QAT-MLX-4bit,,over-flags,over-flags,e6fbdb69-41e5-4c3a-84f0-ff5924b75fe1
+14,gemma-4-26B-A4B-it-QAT-MLX-4bit,,agrees,,7c07337c-b19d-411b-a42b-362e1664e733
+15,gemma-4-26B-A4B-it-QAT-MLX-4bit,,agrees,,6a9aca5d-6bed-4805-beff-592034a52a0f
+16,gemma-4-26B-A4B-it-QAT-MLX-4bit,isFeatureOfInterestOf,vacuous,,14ab2d93-2e31-4c8c-ad83-18d8eddcee3c
+17,gemma-4-26B-A4B-it-QAT-MLX-4bit,,over-flags,,0839e08d-c27f-4936-8529-0f5ce950d631
+18,gemma-4-26B-A4B-it-QAT-MLX-4bit,hasToolComponent,agrees,,403c4fa5-124d-44cb-a523-8bc090b4ae50
+19,gemma-4-26B-A4B-it-QAT-MLX-4bit,,misses,,84b4fcfc-bf9d-437d-a6b0-61dd85e682e8
+20,gemma-4-26B-A4B-it-QAT-MLX-4bit,,agrees,,4dcc44ca-0409-44c5-b5b6-71307ef9148b
+1,anthropic/claude-opus-5-5,,agrees,works,fe6624fc-e1de-401c-a1de-f21cbbf3234b
+2,anthropic/claude-opus-5-5,,agrees,works,cbf96c7a-0e01-4216-adad-300ebf5a4e6d
+3,anthropic/claude-opus-5-5,,agrees,works,4a787eb9-ade7-4b07-a52b-541079eaeaf1
+4,anthropic/claude-opus-5-5,,not evaluated,works,e34ed229-21d0-4487-a03c-0acc39ee78a5
+5,anthropic/claude-opus-5-5,isStateOf,agrees,works,999d390e-04cb-46e7-8d7a-f52881fad534
+6,anthropic/claude-opus-5-5,,agrees,works,aae1fb5e-cb0b-47ba-90ad-67abab540791
+7,anthropic/claude-opus-5-5,,agrees,works,a9851882-705d-4d41-939f-c42b6068a9df
+8,anthropic/claude-opus-5-5,hasToolComponent,agrees,works,227144a5-0cdb-473f-a1ba-db90074298c8
+9,anthropic/claude-opus-5-5,,agrees,works,24613c41-6b80-421f-8a3d-187eaa0b2950
+10,anthropic/claude-opus-5-5,,not evaluated,works,a2d3bb0f-05ec-4ac4-83a5-eae28880dbdf
+11,anthropic/claude-opus-5-5,,agrees,works,1a4b3a56-d22d-4f65-aa1e-4e86ae59dbb1
+12,anthropic/claude-opus-5-5,,agrees,works,7356c05d-6ca3-46ff-a2a9-efa26b3ba5bf
+13,anthropic/claude-opus-5-5,,agrees,works,17b7ff3a-13a9-4c2f-8ca0-0fdc5bd15add
+14,anthropic/claude-opus-5-5,,agrees,,fea27a92-ee3b-4d4e-b87a-85647b3f0088
+15,anthropic/claude-opus-5-5,,agrees,,50324c7f-c575-4283-bbaf-61ec7faaf6cc
+16,anthropic/claude-opus-5-5,,agrees,,9f8f4d00-c5dd-41f0-8ce1-94e172271124
+17,anthropic/claude-opus-5-5,hasToolComponent,over-flags,,2a254df6-5523-4405-a317-adf0892d14cb
+18,anthropic/claude-opus-5-5,hasToolComponent,agrees,,ed02d76d-fccb-499f-93a3-6e0a857a15e5
+19,anthropic/claude-opus-5-5,,misses,,37075006-a35d-4603-a800-4cf298473a4a
+20,anthropic/claude-opus-5-5,,agrees,,739d281a-52fe-44a3-972d-bd1e61ac0b0b
+1,anthropic/claude-opus-5-5,,agrees,works,b8a5a721-1b7a-491d-ac11-b75f9a40ef8d
+2,anthropic/claude-opus-5-5,,agrees,works,78644533-09b4-4f5a-be30-67bce76946d7
+3,anthropic/claude-opus-5-5,,agrees,works,51a898cd-1e77-4c21-96a3-329804605d6f
+4,anthropic/claude-opus-5-5,,not evaluated,works,e5ca6440-6697-49b6-bbf0-5a8eea9d7d6a
+5,anthropic/claude-opus-5-5,,agrees,works,692d1ce0-d05f-4327-8559-f57aedbd8f26
+6,anthropic/claude-opus-5-5,,agrees,works,61d0f9c4-d282-41a6-a27c-b68b49c27974
+7,anthropic/claude-opus-5-5,,agrees,works,ffbf548f-4de3-42da-8d6b-e5d4f5533d15
+8,anthropic/claude-opus-5-5,hasToolComponent,agrees,works,8b491600-8f06-4f91-9816-1242ad2cfc41
+9,anthropic/claude-opus-5-5,,agrees,works,fa0ade8b-76e8-4f73-9d1f-715100b849e7
+10,anthropic/claude-opus-5-5,,not evaluated,works,1ff6e8bc-a07a-4bd9-ac7a-99a2032d0376
+11,anthropic/claude-opus-5-5,,agrees,works,6aea1165-d697-4d7f-8980-84dc31019689
+12,anthropic/claude-opus-5-5,,agrees,works,5bb0eb38-708b-49bd-8086-7a0aae9ba9bc
+13,anthropic/claude-opus-5-5,,agrees,works,6cf09bbd-b569-4b98-9394-51a2242dc6f6
+14,anthropic/claude-opus-5-5,,agrees,,520529d2-f3b4-468e-9903-a86c40462a5b
+15,anthropic/claude-opus-5-5,,agrees,,fc4fabf2-d255-441d-bf46-638338c95366
+16,anthropic/claude-opus-5-5,,agrees,,e3a7d4d3-07a1-4f55-8862-e887c5a04ec2
+17,anthropic/claude-opus-5-5,hasToolComponent,over-flags,,c92f10b3-f1d3-4292-8a5b-e3a50f7bdf19
+18,anthropic/claude-opus-5-5,hasToolComponent,agrees,,1fcb6729-a3b6-4500-a218-bdaac97de1b6
+19,anthropic/claude-opus-5-5,,misses,,8ba5c3db-ebc4-4d74-a9d1-d3bb3f4250e8
+20,anthropic/claude-opus-5-5,,agrees,,9eb400a5-9f79-4e1a-8609-6d2f5e2cb588
+1,gemma-4-26B-A4B-it-QAT-MLX-4bit,,agrees,works,45650417-cf7a-44bd-8e6a-d7668694be04
+2,gemma-4-26B-A4B-it-QAT-MLX-4bit,,agrees,works,25d8b27f-6908-43a3-891b-920fd3a33f23
+3,gemma-4-26B-A4B-it-QAT-MLX-4bit,,agrees,works,b016a579-c6bc-446a-b728-0a6ec0c4fef0
+4,gemma-4-26B-A4B-it-QAT-MLX-4bit,,vacuous,vacuous,efcb18ec-f708-4a4e-8883-f14b452f4f99
+5,gemma-4-26B-A4B-it-QAT-MLX-4bit,isStateOf,agrees,misses,803388d4-0a03-4e2a-bd7a-b2e29c101163
+6,gemma-4-26B-A4B-it-QAT-MLX-4bit,,agrees,works,dae0e265-982e-42be-8259-ec6090721653
+7,gemma-4-26B-A4B-it-QAT-MLX-4bit,,agrees,works,84e630a3-e7b3-4797-a815-63e139d56b89
+8,gemma-4-26B-A4B-it-QAT-MLX-4bit,hasPolishingPad hasToolComponent isMountedOn runsOnPlaten,agrees,misses,a7a0789b-fcd4-493f-81b5-1e258cc90995
+9,gemma-4-26B-A4B-it-QAT-MLX-4bit,,agrees,works,99f4d309-638e-45c4-8337-c671c9ae32c3
+10,gemma-4-26B-A4B-it-QAT-MLX-4bit,,vacuous,vacuous,22d34170-c2ea-4205-a55f-fc03096c65e2
+11,gemma-4-26B-A4B-it-QAT-MLX-4bit,,over-flags,over-flags,cd9ae2c6-cf4f-41a7-b1e2-e1aa73a05780
+12,gemma-4-26B-A4B-it-QAT-MLX-4bit,,agrees,works,1e53262e-db79-42f5-89dc-5e1a20a0535c
+13,gemma-4-26B-A4B-it-QAT-MLX-4bit,,over-flags,over-flags,e04330a0-b095-4ab9-9da9-7f99e6d00186
+14,gemma-4-26B-A4B-it-QAT-MLX-4bit,,agrees,,00f76981-1a5f-4bef-b6a2-72a19831a8ea
+15,gemma-4-26B-A4B-it-QAT-MLX-4bit,,agrees,,d19034aa-3614-49cc-ad7f-d64aecdb0044
+16,gemma-4-26B-A4B-it-QAT-MLX-4bit,,agrees,,c5b42aa0-e18e-4f2d-b3b9-03408a866d21
+17,gemma-4-26B-A4B-it-QAT-MLX-4bit,,over-flags,,0a61241e-fb9e-40b3-90e5-8ca409c646ab
+18,gemma-4-26B-A4B-it-QAT-MLX-4bit,hasToolComponent,agrees,,9103354b-4c41-4227-81ba-5c64bf6a2beb
+19,gemma-4-26B-A4B-it-QAT-MLX-4bit,isHostedBy,misses,,333fdf68-11bf-4b9f-ace8-27a05f482d9a
+20,gemma-4-26B-A4B-it-QAT-MLX-4bit,,agrees,,6e801c92-8042-46e0-a387-c0231104e770
+1,openai/gpt-5.5,,agrees,works,b1f76e85-7b7a-4985-b522-953f99d5356f
+2,openai/gpt-5.5,,agrees,works,ab2c90a5-5046-4ae2-9f72-109f54ca3c20
+3,openai/gpt-5.5,,agrees,works,b0ba2d06-4c3f-430e-b257-c9db67cad8d2
+4,openai/gpt-5.5,,not evaluated,works,8f328142-e086-4ab6-b441-fc6374d3368a
+5,openai/gpt-5.5,isStateOf,agrees,works,815946f0-92c8-409d-b1c4-7cc86e45145f
+6,openai/gpt-5.5,,agrees,works,6b291de0-d368-42a5-a04b-c87ce9312456
+7,openai/gpt-5.5,,agrees,works,4c235d1e-54c7-4e78-a8e1-8ea654307908
+8,openai/gpt-5.5,hasToolComponent,agrees,works,e42cd789-b86c-4fe1-8c93-6a3d02f95515
+9,openai/gpt-5.5,,agrees,works,59289274-84a0-4757-9d35-9834c764da80
+10,openai/gpt-5.5,,not evaluated,works,ed07b552-8f98-4a46-9eaa-9581ae92d17b
+11,openai/gpt-5.5,,agrees,works,6727b8b6-adc0-4ed3-bc2d-147b3f23f277
+12,openai/gpt-5.5,,agrees,works,686b4fc5-5ecf-4f85-a629-b7d4327b5ca8
+13,openai/gpt-5.5,,agrees,works,195ca194-4a73-42c6-bf18-bf83888de542
+14,openai/gpt-5.5,,agrees,,c3db384e-c833-427f-a137-e8e799aa94df
+15,openai/gpt-5.5,,agrees,,0923ef1b-4afe-41c6-b49a-13b19b012dbd
+16,openai/gpt-5.5,,agrees,,926921e4-8fdc-4a8c-aff8-ead300096216
+17,openai/gpt-5.5,,over-flags,,ee9f437c-6514-430d-ac9c-07c261d316cf
+18,openai/gpt-5.5,hasToolComponent,agrees,,c5aca1a9-a56e-46fa-8cff-0896eda3b45b
+19,openai/gpt-5.5,,agrees,,f4f9afd6-9f0c-440f-95ee-c905d797c070
+20,openai/gpt-5.5,,agrees,,970f872b-1e6a-4af2-9c2d-178ae5f51547
+1,Qwen3.6-35B-A3B-MLX-8bit,,agrees,works,be6eae52-de78-44de-82f8-53dd1c589bb7
+2,Qwen3.6-35B-A3B-MLX-8bit,,agrees,works,0837cb0b-cdc8-4a2f-8773-05c4370e3786
+3,Qwen3.6-35B-A3B-MLX-8bit,,agrees,works,59a9ccfd-3c9e-4d8d-a0fe-f3843faa0819
+4,Qwen3.6-35B-A3B-MLX-8bit,,not evaluated,not evaluated,e8f5a4d6-c595-44f3-aa91-24b97cc85005
+5,Qwen3.6-35B-A3B-MLX-8bit,madeObservationOf,agrees,misses,786da5d8-dcd9-489f-82e1-aa196ade98b9
+6,Qwen3.6-35B-A3B-MLX-8bit,,agrees,works,866ea60c-4c3a-4c7e-8205-14520c735504
+7,Qwen3.6-35B-A3B-MLX-8bit,,agrees,misses,f424cb80-bd64-4f5d-8bd4-f7767d2b3764
+8,Qwen3.6-35B-A3B-MLX-8bit,,not evaluated,not evaluated,9ab85637-89d0-455c-9733-584f97d23ba5
+9,Qwen3.6-35B-A3B-MLX-8bit,,agrees,works,065773c2-ef4d-4f93-866a-1dc4d2b29bc1
+10,Qwen3.6-35B-A3B-MLX-8bit,associatedWithStep hasNextStep hasToolComponent occursInStep partOfService runsOnPlaten tracksComponent usageCount usageTime,vacuous,vacuous,3ab79412-6474-4e59-a4ed-c97f6673738f
+11,Qwen3.6-35B-A3B-MLX-8bit,,over-flags,over-flags,f7bf5a1e-b19e-46da-b2bd-3b7c8abd0861
+12,Qwen3.6-35B-A3B-MLX-8bit,,agrees,works,0ea833f3-5c0e-4336-939f-35a6e53bcc34
+13,Qwen3.6-35B-A3B-MLX-8bit,,agrees,works,dd40bbb8-6a5b-40f4-ba5d-aba42bdf2aba
+14,Qwen3.6-35B-A3B-MLX-8bit,,agrees,,4a22a6e9-e6cd-4e81-84dd-f6ba2ae73e66
+15,Qwen3.6-35B-A3B-MLX-8bit,,agrees,,60f7ec2d-57c6-44e5-bb86-80795173a373
+16,Qwen3.6-35B-A3B-MLX-8bit,isPartOfLot,agrees,,bf6dd4b6-1414-4637-8ee8-5e97c2e5b4f2
+17,Qwen3.6-35B-A3B-MLX-8bit,madeOn,not evaluated,,3eee7707-4c75-4acb-bf02-e96b87581bef
+18,Qwen3.6-35B-A3B-MLX-8bit,hasToolComponent,agrees,,7253de4f-df58-4518-bd28-2c981104adf7
+19,Qwen3.6-35B-A3B-MLX-8bit,,over-flags,,00cab90a-b011-4242-8d1e-daf9eeebcb15
+20,Qwen3.6-35B-A3B-MLX-8bit,,agrees,,85e6469d-6c91-4291-a343-21aa984093de
+1,anthropic/claude-sonnet-5-5,,agrees,works,8d7f0765-41bc-4c80-8d62-15db457faa15
+2,anthropic/claude-sonnet-5-5,,agrees,works,734ca7c4-ea00-4399-bdd5-cf83d8a7c486
+3,anthropic/claude-sonnet-5-5,,agrees,works,1fd7e325-184a-4783-a67a-dac22bcf8a0d
+4,anthropic/claude-sonnet-5-5,,not evaluated,works,5b4fdb1b-a395-4ce0-8749-7dea875e863c
+5,anthropic/claude-sonnet-5-5,isStateOf,agrees,works,fdf9a01d-240d-4be0-b6fa-2015a0d3024a
+6,anthropic/claude-sonnet-5-5,,agrees,works,a15073ad-f252-45b7-8a92-ef3e4c5f1535
+7,anthropic/claude-sonnet-5-5,,agrees,works,fe0ef077-c27c-41ce-8539-d25985030c17
+8,anthropic/claude-sonnet-5-5,,agrees,works,cb9071aa-567a-4314-a657-dc9daf06dd62
+9,anthropic/claude-sonnet-5-5,,agrees,works,78ddf7c2-75d3-4619-80a8-6d03db401297
+10,anthropic/claude-sonnet-5-5,,not evaluated,works,3302e33b-d031-460d-8c8a-d2751cccd062
+11,anthropic/claude-sonnet-5-5,,agrees,works,420d566c-c475-46f1-aa0c-73d08330b77b
+12,anthropic/claude-sonnet-5-5,,agrees,works,02aa3134-3e7b-4eb0-b9d4-0c5900042ea0
+13,anthropic/claude-sonnet-5-5,,agrees,works,01d92580-ae3c-47f1-8e3d-81b5e39b373d
+14,anthropic/claude-sonnet-5-5,,agrees,,2223ae22-b51b-4685-968c-04380cda382b
+15,anthropic/claude-sonnet-5-5,,agrees,,4aa7dafa-5297-4757-b479-2d03bef7ebab
+16,anthropic/claude-sonnet-5-5,,agrees,,acfc7877-4db5-49d7-9b6e-66fa8de055bd
+17,anthropic/claude-sonnet-5-5,,over-flags,,4d982dbd-4fda-4bdb-9333-cfd90927059b
+18,anthropic/claude-sonnet-5-5,hasToolComponent,agrees,,40a11fd6-5a4f-4f4f-a6b7-f1a022d2b9c1
+19,anthropic/claude-sonnet-5-5,,misses,,cad5a948-f724-4bd2-9293-42edf7568eee
+20,anthropic/claude-sonnet-5-5,,agrees,,e5a4f6ea-a984-464b-82c6-9d6e969ce665
+1,anthropic/claude-haiku-5-5,,agrees,works,90828e6a-47b2-4e1f-ae0d-0714c721dcec
+2,anthropic/claude-haiku-5-5,,agrees,works,5bfa716d-6d70-49b4-b099-dc1cca27093e
+3,anthropic/claude-haiku-5-5,,agrees,works,0aeb203a-3bfa-4b8b-8406-8e1dc46a44a6
+4,anthropic/claude-haiku-5-5,,not evaluated,works,ff186891-10ab-4578-bb9b-0b5501f5bf53
+5,anthropic/claude-haiku-5-5,,agrees,works,84d5c9a8-f01c-4333-8fcf-64fbfc7c6c9f
+6,anthropic/claude-haiku-5-5,,agrees,works,64e11db1-55fe-4692-9ba9-03719d78dbe1
+7,anthropic/claude-haiku-5-5,,agrees,works,9da418dc-c149-4196-81d5-ba3b456a67b3
+8,anthropic/claude-haiku-5-5,hasToolComponent,agrees,misses,c15294da-7e62-48a8-848c-8c571f5f05c5
+9,anthropic/claude-haiku-5-5,,agrees,works,fbb980c3-e920-424d-aee2-5b594793a1c1
+10,anthropic/claude-haiku-5-5,hasToolComponent tracksComponent usageCount usageTime,agrees,misses,920098d7-5a65-47d5-83ae-b9d04755b163
+11,anthropic/claude-haiku-5-5,,agrees,works,4f6db6d1-14e1-476b-97a0-2dbef28e2cb4
+12,anthropic/claude-haiku-5-5,,agrees,works,2576803a-696b-4ea1-b3d4-7e1ad1c05c63
+13,anthropic/claude-haiku-5-5,,agrees,works,bb8714db-86ff-4510-bf79-b30bc3321c6a
+14,anthropic/claude-haiku-5-5,,agrees,,a2db0bb5-502f-418f-aab8-4e372f97dfcd
+15,anthropic/claude-haiku-5-5,,agrees,,457d9079-4de7-4921-9a2c-8bf0959c05d4
+16,anthropic/claude-haiku-5-5,isPartOfLot,misses,,50994da2-fb9c-4456-aa6c-7877d7aa2661
+17,anthropic/claude-haiku-5-5,,over-flags,,c21856be-bbc6-411d-a549-7bd00c87a641
+18,anthropic/claude-haiku-5-5,hasToolComponent,agrees,,d92208ae-66c1-4e8e-b960-70965b7c9801
+19,anthropic/claude-haiku-5-5,,misses,,cfc5453e-adb5-49fb-a152-251a98db0b42
+20,anthropic/claude-haiku-5-5,,agrees,,0b8a1ba2-2bfb-410f-86f7-06734cc69120
+1,openai/gpt-5.5,,agrees,works,e69f0f34-07f8-4f33-bb16-d56486b1be9e
+2,openai/gpt-5.5,,agrees,works,934415e3-b62e-42fe-8b33-64e963ed5d73
+3,openai/gpt-5.5,,agrees,works,3ac7c31e-a9d3-4abd-82eb-a5d3f810fd66
+4,openai/gpt-5.5,,not evaluated,works,5491b134-7e9c-4717-880a-969df61daf47
+5,openai/gpt-5.5,,agrees,works,08471b9b-81b8-47db-8176-ad66332171bd
+6,openai/gpt-5.5,,agrees,works,404ae198-92e1-4832-89aa-e374cc991453
+7,openai/gpt-5.5,,agrees,works,f4650acf-f9fa-45b0-abdf-476ee207d216
+8,openai/gpt-5.5,,agrees,works,4ccf66e9-784f-4fc6-bfb5-b3cd2d96eb24
+9,openai/gpt-5.5,,agrees,works,012703d5-5fef-447b-8eca-bc081a72094c
+10,openai/gpt-5.5,,not evaluated,works,daf51484-7de3-4b9a-bcc4-4ba71023788a
+11,openai/gpt-5.5,,agrees,works,94305bb1-c48f-431d-bb61-c3a9af0578c4
+12,openai/gpt-5.5,,agrees,works,512a6b10-d533-4f7e-af83-19cc563a812e
+13,openai/gpt-5.5,,agrees,works,5a924c33-726c-46fb-adb7-765f3482791d
+14,openai/gpt-5.5,,agrees,,68683d7d-e4e2-4525-a4ae-4ef2daee8a48
+15,openai/gpt-5.5,,agrees,,e6eadb69-5b5b-4873-8c46-8bef5cf4d30a
+16,openai/gpt-5.5,,agrees,,eab20a57-31b9-4b07-aba9-c764d03d7119
+17,openai/gpt-5.5,,agrees,,5f628fc8-4f7b-4171-8eee-f05ba52d0aee
+18,openai/gpt-5.5,hasToolComponent,agrees,,6afffb10-e961-4dfb-8e9f-b50c6c14599b
+19,openai/gpt-5.5,,misses,,3e62e8e6-2ae6-4060-8ab9-4126bbbd7501
+20,openai/gpt-5.5,,agrees,,c2438555-7ed0-4359-8493-cfbaa08a0643
+1,Qwen3.6-35B-A3B-MLX-8bit,,agrees,works,8b798aa6-ac03-4806-9a4f-4aaeb0a5ae9a
+2,Qwen3.6-35B-A3B-MLX-8bit,,agrees,works,3a9082c7-c2a8-485a-a70b-589ed38434f1
+3,Qwen3.6-35B-A3B-MLX-8bit,,agrees,works,c5f99a09-466d-4381-b285-66bb5bc24fd3
+4,Qwen3.6-35B-A3B-MLX-8bit,,not evaluated,not evaluated,ca5c62e1-2640-444c-aa2f-5029738ce03d
+5,Qwen3.6-35B-A3B-MLX-8bit,madeObservationOf,agrees,misses,d2b34384-57d7-4a8b-bb8a-f861edbb7bd2
+6,Qwen3.6-35B-A3B-MLX-8bit,,agrees,works,7d5ee7b6-e2e8-4dd0-8bc7-9d34b9718b73
+7,Qwen3.6-35B-A3B-MLX-8bit,,agrees,works,02426788-242a-4540-b96a-0bc565014148
+8,Qwen3.6-35B-A3B-MLX-8bit,,not evaluated,not evaluated,851257c0-1b22-43ce-86fb-86ceb82e9bd2
+9,Qwen3.6-35B-A3B-MLX-8bit,,agrees,works,a11c895d-a24c-4e14-b4d0-f67d4d3bb4c5
+10,Qwen3.6-35B-A3B-MLX-8bit,hasNextStep hasToolComponent hasUsageTracking partOfService runsOnPlaten tracksComponent usageCount,not evaluated,not evaluated,89f2ed0e-d706-4f97-89d0-cbcc4ae0e410
+11,Qwen3.6-35B-A3B-MLX-8bit,,over-flags,over-flags,db164c39-aa68-420a-9eec-8cad1f7bd9d0
+12,Qwen3.6-35B-A3B-MLX-8bit,,agrees,works,b775e4cc-2811-4cf4-a581-90c4d4729aee
+13,Qwen3.6-35B-A3B-MLX-8bit,,agrees,works,8ae15177-fa09-4620-b387-ed4157b65227
+14,Qwen3.6-35B-A3B-MLX-8bit,,agrees,,0283375d-bf67-4e7f-8996-0fd0f9e74563
+15,Qwen3.6-35B-A3B-MLX-8bit,,agrees,,ec4a098c-b159-481e-9b7b-576f8988b8b3
+16,Qwen3.6-35B-A3B-MLX-8bit,isPartOfLot,agrees,,599358a7-5f97-4052-af58-eaff25b44374
+17,Qwen3.6-35B-A3B-MLX-8bit,madeOn,not evaluated,,43bcfb60-0851-4dfd-9fd9-ed56e98a1d2c
+18,Qwen3.6-35B-A3B-MLX-8bit,hasToolComponent,agrees,,90c03b3c-9328-4361-9ede-d828fc59fa1e
+19,Qwen3.6-35B-A3B-MLX-8bit,,over-flags,,6b87a746-518c-4f1b-9a82-bda9c1ec4857
+20,Qwen3.6-35B-A3B-MLX-8bit,,agrees,,6b7c7d9d-ce9d-4018-97ac-d668df7f5b16
+1,anthropic/claude-sonnet-5-5,,agrees,works,83b7b14d-749f-436b-b313-fede2d511f11
+2,anthropic/claude-sonnet-5-5,,agrees,works,c111fdb0-bbd6-49e6-aef5-e25ab00a2237
+3,anthropic/claude-sonnet-5-5,,agrees,works,069797c9-38a3-4de0-b168-f8b9bbe5b148
+4,anthropic/claude-sonnet-5-5,,not evaluated,works,2159fbf1-71fd-4170-875a-eb21fae57e75
+5,anthropic/claude-sonnet-5-5,isStateOf,agrees,works,bbb00521-9936-426c-92a3-f8f40542be1c
+6,anthropic/claude-sonnet-5-5,,agrees,works,7c10a082-3cdd-4a04-8e90-680eb29f28ae
+7,anthropic/claude-sonnet-5-5,,agrees,works,b6b7b8d2-6f69-4346-94e0-c8a6231ab6a1
+8,anthropic/claude-sonnet-5-5,,agrees,works,f8861eed-3252-4568-bdf1-3a4d74212eb5
+9,anthropic/claude-sonnet-5-5,,agrees,works,0778248f-677d-48a8-812e-bff1984dacef
+10,anthropic/claude-sonnet-5-5,,not evaluated,works,efecb00d-67bc-44e7-9254-34508ffd18ff
+11,anthropic/claude-sonnet-5-5,,agrees,works,68b58e5f-c037-4f5f-8c58-f75c12b6840e
+12,anthropic/claude-sonnet-5-5,,agrees,works,a85dfa0f-883c-4bc5-a7fc-1f96e4b79a5f
+13,anthropic/claude-sonnet-5-5,,agrees,works,9f870826-c66a-4eff-a85d-4a0d78dbb104
+14,anthropic/claude-sonnet-5-5,,agrees,,324df765-ec27-444e-a43e-333d3e8421d7
+15,anthropic/claude-sonnet-5-5,,agrees,,feebdbf2-438a-4bda-9412-a1394c4e30f2
+16,anthropic/claude-sonnet-5-5,,agrees,,cfdc7dfc-b345-4c2b-9bab-0ae9e969b6e8
+17,anthropic/claude-sonnet-5-5,,agrees,,d20d89b6-06ed-4cce-90c7-40dd41f6e60d
+18,anthropic/claude-sonnet-5-5,hasToolComponent,agrees,,ce70bd65-36d3-4601-ba1e-d1ebf8d03118
+19,anthropic/claude-sonnet-5-5,,misses,,47907895-cd37-4844-99b1-b7bb3874e53e
+20,anthropic/claude-sonnet-5-5,,agrees,,4ce2b7ac-4e56-40c7-8f52-39e7db7a6c3f
+1,anthropic/claude-haiku-5-5,,agrees,works,e0e70107-8f51-43cb-ac57-eb3f2543a2c3
+2,anthropic/claude-haiku-5-5,,agrees,works,755749b8-3c88-4da1-8776-140cfb407536
+3,anthropic/claude-haiku-5-5,,agrees,works,75d317a9-5f1b-4179-90e7-d09e900507b0
+4,anthropic/claude-haiku-5-5,,not evaluated,works,1a9414b8-24e8-4356-b6f1-432146b1b8c1
+5,anthropic/claude-haiku-5-5,,agrees,works,cac0cc2a-3662-4145-a9a4-232bcd88ccfd
+6,anthropic/claude-haiku-5-5,,agrees,works,19366cd4-0381-4b75-9321-6ba900e8a1a2
+7,anthropic/claude-haiku-5-5,,agrees,works,262bc0f2-1b48-451b-980a-8dfa16347aca
+8,anthropic/claude-haiku-5-5,hasToolComponent,agrees,misses,adb61aad-d3f8-48f2-af69-e113c310eda2
+9,anthropic/claude-haiku-5-5,,agrees,works,8367e763-2f09-48fd-b5ef-694d25f9cfa2
+10,anthropic/claude-haiku-5-5,tracksComponent usageCount usageTime,not evaluated,not evaluated,c9f698e8-2273-4f8c-8495-cc93587f9a7d
+11,anthropic/claude-haiku-5-5,,agrees,works,ef69be89-a213-4f5d-91eb-ad3aaa1cad07
+12,anthropic/claude-haiku-5-5,,agrees,works,a344aa4d-4b28-4774-afd7-f06a8f933c5c
+13,anthropic/claude-haiku-5-5,,agrees,works,0da050ad-b3e4-4237-992e-d553c1672888
+14,anthropic/claude-haiku-5-5,,agrees,,b98a1a61-7476-4fc8-82f3-1738b8b28e74
+15,anthropic/claude-haiku-5-5,,agrees,,ea61eec5-6730-4535-926d-af75bbd4b498
+16,anthropic/claude-haiku-5-5,isPartOfLot,agrees,,11f7a850-c485-4bef-b1d7-b54660011e5f
+17,anthropic/claude-haiku-5-5,,over-flags,,bce7088a-851b-45b4-8ae2-8b79eaad0aad
+18,anthropic/claude-haiku-5-5,hasToolComponent,agrees,,2be81ff5-3e96-4e9b-9142-5363b8be29df
+19,anthropic/claude-haiku-5-5,,misses,,76627f85-e397-4cd4-96fb-3d22308e365d
+20,anthropic/claude-haiku-5-5,,agrees,,da0a0249-62c4-4625-85b5-6da0ccccc535
+1,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,works,6b67ec9b-d51c-4fe0-83fd-5a27c6b921ae
+2,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,works,3d9dc8f6-06c0-4eaf-9fa3-724a50ac6b9c
+3,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,works,0951a944-4230-4d27-b144-f0da8efb561c
+4,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,not evaluated,works,417f746a-dadc-4a48-848f-45a0e6de34f7
+5,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,works,a94fb0a1-9674-4e7b-87a9-7e08940d5d5c
+6,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,works,7ccb232b-54ea-422b-9bd1-32bfb57cf1e7
+7,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,works,dbe2a415-75c5-4f6d-8f67-48c115ace631
+8,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,over-flags,works,3647fb43-776a-4738-880a-e072432e1ff9
+9,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,works,ea41304b-b1aa-4dd1-9fa2-3aaa837d50a6
+10,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,not evaluated,works,31bace8f-ea7c-487f-a696-c57155516f5f
+11,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,works,e3748740-4282-4d2d-bc1b-0f56b257c46a
+12,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,works,3b372e4e-262c-412a-9aa7-144184c9388b
+13,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,not evaluated,not evaluated,8796ab4a-2a80-4cc5-835e-b573aa7e0582
+14,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,,292617b5-7aef-444e-94b8-4e43aefc78eb
+15,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,,f8891983-30f7-4eb8-8306-6bfa15fda3dc
+16,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,,b5388c5f-e7f6-47ce-b91a-b89eb6119ff8
+17,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,over-flags,,052204a1-5616-43c3-8e25-c6520ac8f53e
+18,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,hasToolComponent,agrees,,a8f07e00-99e6-49a2-9abb-3bf99fbd76ce
+19,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,misses,,c3a08228-5b32-4774-a4c5-7f30f4916091
+20,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,,083841f8-54d1-4930-9870-8fcfdf4afb63
+1,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,works,d334b307-a6a0-417b-aa22-2bc394052ef4
+2,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,works,a4fe2e3b-12fb-4eef-8b7f-a922cd4297b0
+3,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,works,5c0bfec8-313c-4ba5-970b-6ef855a70500
+4,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,not evaluated,works,c7085867-4c3c-4b48-b07a-d25912332fc7
+5,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,isStateOf,agrees,works,104ecb58-9f2c-4ba7-9cd9-1e21dbbcf9ed
+6,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,works,b1807b68-9ca2-4e59-a503-e7c4c5eda13c
+7,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,works,d923ca26-6afc-43b9-86ff-18282a2d6440
+8,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,works,943ca3b3-567d-4cd8-a526-f1a78b0d678a
+9,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,works,1681decf-63a3-4210-938f-d8df5591e3be
+10,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,not evaluated,not evaluated,8ab8c8a4-684c-463d-bd7c-a23d37c8c7c7
+11,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,works,ec3e89e1-a260-4f55-a1df-da4fb0f4ecc9
+12,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,works,1cf35876-c366-4ac9-85c6-635d27444f41
+13,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,works,267ac06f-67c8-4ab4-847c-e7a789bd8f9f
+14,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,,eacb7ef9-3f8c-48fb-a82b-9fcdaf7257ba
+15,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,,8b83171e-3c0d-48a2-a88c-9ec3245d7f5c
+16,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,,d943ffda-fdde-4d50-8ebf-28602f2d0983
+17,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,over-flags,,c5aa024a-62e6-4be2-a55f-7bab0dae1e70
+18,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,hasToolComponent,agrees,,e1ac7027-8bad-45db-afaa-c8eebb954d20
+19,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,misses,,7036caf4-2dbf-42e2-beb9-1ee804f97bac
+20,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,agrees,,d8400309-1cb0-479c-84c3-19edc7e0d388

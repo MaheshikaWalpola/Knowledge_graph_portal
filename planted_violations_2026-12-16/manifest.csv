@@ -1,0 +1,235 @@
+question_number,question,role,node,note
+1,Does every observation have exactly one sosa:observedProperty?,violating,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990101002_B_00520_CenterAirBagPressure,has no sosa:observedProperty at all
+1,Does every observation have exactly one sosa:observedProperty?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990101001_B_00500_CenterAirBagPressure,sensor observation
+1,Does every observation have exactly one sosa:observedProperty?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990101001_B_00500_DressingWaterStatus,sensor observation
+1,Does every observation have exactly one sosa:observedProperty?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990101001_B_00080_SlurryPH,synthetic observation
+1,Does every observation have exactly one sosa:observedProperty?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990101001_B_00100_AvgRemovalRate,removal-rate observation
+1,Does every observation have exactly one sosa:observedProperty?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990101002_B_00520_DressingWaterStatus,sensor observation
+1,Does every observation have exactly one sosa:observedProperty?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990101002_B_00100_SlurryPH,synthetic observation
+1,Does every observation have exactly one sosa:observedProperty?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990101002_B_00120_AvgRemovalRate,removal-rate observation
+1,Does every observation have exactly one sosa:observedProperty?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/machine_2,tool
+1,Does every observation have exactly one sosa:observedProperty?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/chamber_4,chamber
+1,Does every observation have exactly one sosa:observedProperty?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990101001,wafer
+1,Does every observation have exactly one sosa:observedProperty?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990101001,step
+1,Does every observation have exactly one sosa:observedProperty?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990101002,wafer
+1,Does every observation have exactly one sosa:observedProperty?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990101002,step
+2,Is every observed property a declared cmpo:CMPParameter subclass?,violating_alternative,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990102002_B_00520_CenterAirBagPressure,"observes cmpo:MotorCurrent, which the ontology does not declare"
+2,Is every observed property a declared cmpo:CMPParameter subclass?,violating_alternative,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo#MotorCurrent,"the undeclared property itself; only used as an object, has no type"
+2,Is every observed property a declared cmpo:CMPParameter subclass?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo#CenterAirBagPressure,declared subclass of cmpo:CMPParameter (indirect); only used as an object here
+2,Is every observed property a declared cmpo:CMPParameter subclass?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo#DressingWaterStatus,declared subclass of cmpo:CMPParameter (indirect); only used as an object here
+2,Is every observed property a declared cmpo:CMPParameter subclass?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo#SlurryPH,declared subclass of cmpo:CMPParameter (indirect); only used as an object here
+2,Is every observed property a declared cmpo:CMPParameter subclass?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo#AverageRemovalRate,declared subclass of cmpo:CMPParameter (indirect); only used as an object here
+2,Is every observed property a declared cmpo:CMPParameter subclass?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990102001_B_00500_CenterAirBagPressure,sensor observation
+2,Is every observed property a declared cmpo:CMPParameter subclass?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990102001_B_00500_DressingWaterStatus,sensor observation
+2,Is every observed property a declared cmpo:CMPParameter subclass?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990102001_B_00080_SlurryPH,synthetic observation
+2,Is every observed property a declared cmpo:CMPParameter subclass?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990102001_B_00100_AvgRemovalRate,removal-rate observation
+2,Is every observed property a declared cmpo:CMPParameter subclass?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990102002_B_00520_DressingWaterStatus,sensor observation
+2,Is every observed property a declared cmpo:CMPParameter subclass?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990102002_B_00100_SlurryPH,synthetic observation
+2,Is every observed property a declared cmpo:CMPParameter subclass?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990102002_B_00120_AvgRemovalRate,removal-rate observation
+2,Is every observed property a declared cmpo:CMPParameter subclass?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/machine_2,tool
+2,Is every observed property a declared cmpo:CMPParameter subclass?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/chamber_4,chamber
+2,Is every observed property a declared cmpo:CMPParameter subclass?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990102001,wafer
+2,Is every observed property a declared cmpo:CMPParameter subclass?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990102001,step
+2,Is every observed property a declared cmpo:CMPParameter subclass?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990102002,wafer
+2,Is every observed property a declared cmpo:CMPParameter subclass?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990102002,step
+3,Is every sosa:hasSimpleResult typed as xsd:float?,violating,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990103002_B_00520_CenterAirBagPressure,result is typed xsd:string
+3,Is every sosa:hasSimpleResult typed as xsd:float?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990103001_B_00500_CenterAirBagPressure,sensor observation
+3,Is every sosa:hasSimpleResult typed as xsd:float?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990103001_B_00500_DressingWaterStatus,sensor observation
+3,Is every sosa:hasSimpleResult typed as xsd:float?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990103001_B_00080_SlurryPH,synthetic observation
+3,Is every sosa:hasSimpleResult typed as xsd:float?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990103001_B_00100_AvgRemovalRate,removal-rate observation
+3,Is every sosa:hasSimpleResult typed as xsd:float?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990103002_B_00520_DressingWaterStatus,sensor observation
+3,Is every sosa:hasSimpleResult typed as xsd:float?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990103002_B_00100_SlurryPH,synthetic observation
+3,Is every sosa:hasSimpleResult typed as xsd:float?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990103002_B_00120_AvgRemovalRate,removal-rate observation
+3,Is every sosa:hasSimpleResult typed as xsd:float?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/machine_2,tool
+3,Is every sosa:hasSimpleResult typed as xsd:float?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/chamber_4,chamber
+3,Is every sosa:hasSimpleResult typed as xsd:float?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990103001,wafer
+3,Is every sosa:hasSimpleResult typed as xsd:float?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990103001,step
+3,Is every sosa:hasSimpleResult typed as xsd:float?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990103002,wafer
+3,Is every sosa:hasSimpleResult typed as xsd:float?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990103002,step
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,violating_alternative,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990104002_B_00523_CenterAirBagPressure,"the changed node: raw timestamp is 10 s after the third observation, result time is about 5 s before it"
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,violating_alternative,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990104002_B_00522_CenterAirBagPressure,partner of the wrong pair: the next observation by raw timestamp has an earlier result time
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,violating_alternative,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990104002,step that contains the wrong pair
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990104001,step
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990104001_B_00500_CenterAirBagPressure,sensor observation
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990104001_B_00501_CenterAirBagPressure,sensor observation
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990104001_B_00502_CenterAirBagPressure,sensor observation
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990104001_B_00503_CenterAirBagPressure,sensor observation
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990104001_B_00504_CenterAirBagPressure,sensor observation
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990104001_B_00500_DressingWaterStatus,sensor observation
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990104001_B_00080_SlurryPH,synthetic observation
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990104002_B_00520_CenterAirBagPressure,sensor observation
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990104002_B_00521_CenterAirBagPressure,sensor observation
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990104002_B_00524_CenterAirBagPressure,sensor observation
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990104002_B_00520_DressingWaterStatus,sensor observation
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990104002_B_00100_SlurryPH,synthetic observation
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/machine_2,tool
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/chamber_4,chamber
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990104001,wafer
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990104001_B_00100_AvgRemovalRate,"removal-rate observation; has no time stamp, as in the real graph"
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990104002,wafer
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990104002_B_00120_AvgRemovalRate,"removal-rate observation; has no time stamp, as in the real graph"
+5,Does the observation's wafer equal the input wafer of its step?,violating_alternative,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990105002_B_00520_CenterAirBagPressure,feature of interest is the wafer of another step
+5,Does the observation's wafer equal the input wafer of its step?,violating_alternative,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990105002,step whose input wafer is not the wafer of one of its observations
+5,Does the observation's wafer equal the input wafer of its step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990105003,the real step of the wafer that the violating observation points to; its own observations are right
+5,Does the observation's wafer equal the input wafer of its step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990105001,step
+5,Does the observation's wafer equal the input wafer of its step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990105001_B_00500_CenterAirBagPressure,sensor observation
+5,Does the observation's wafer equal the input wafer of its step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990105001_B_00500_DressingWaterStatus,sensor observation
+5,Does the observation's wafer equal the input wafer of its step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990105001_B_00080_SlurryPH,synthetic observation
+5,Does the observation's wafer equal the input wafer of its step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990105001_B_00100_AvgRemovalRate,removal-rate observation
+5,Does the observation's wafer equal the input wafer of its step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990105002_B_00520_DressingWaterStatus,sensor observation
+5,Does the observation's wafer equal the input wafer of its step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990105002_B_00100_SlurryPH,synthetic observation
+5,Does the observation's wafer equal the input wafer of its step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990105002_B_00120_AvgRemovalRate,removal-rate observation
+5,Does the observation's wafer equal the input wafer of its step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990105003_B_00540_CenterAirBagPressure,sensor observation
+5,Does the observation's wafer equal the input wafer of its step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990105003_B_00540_DressingWaterStatus,sensor observation
+5,Does the observation's wafer equal the input wafer of its step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990105003_B_00120_SlurryPH,synthetic observation
+5,Does the observation's wafer equal the input wafer of its step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990105003_B_00140_AvgRemovalRate,removal-rate observation
+5,Does the observation's wafer equal the input wafer of its step?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990105002,input wafer of the violating step
+5,Does the observation's wafer equal the input wafer of its step?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990105003,the wrong wafer that the violating observation points to
+5,Does the observation's wafer equal the input wafer of its step?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/machine_2,tool
+5,Does the observation's wafer equal the input wafer of its step?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/chamber_4,chamber
+5,Does the observation's wafer equal the input wafer of its step?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990105001,wafer
+6,Is every stage label either A or B?,violating,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990106002,stage label is C
+6,Is every stage label either A or B?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990106001,stage label B
+6,Is every stage label either A or B?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_A_990106003,stage label A
+6,Is every stage label either A or B?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/machine_2,tool
+6,Is every stage label either A or B?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/chamber_4,chamber
+6,Is every stage label either A or B?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990106001,wafer
+6,Is every stage label either A or B?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990106001_B_00500_CenterAirBagPressure,sensor observation
+6,Is every stage label either A or B?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990106001_B_00500_DressingWaterStatus,sensor observation
+6,Is every stage label either A or B?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990106001_B_00080_SlurryPH,synthetic observation
+6,Is every stage label either A or B?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990106001_B_00100_AvgRemovalRate,removal-rate observation
+6,Is every stage label either A or B?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990106002,wafer
+6,Is every stage label either A or B?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990106002_B_00520_CenterAirBagPressure,sensor observation
+6,Is every stage label either A or B?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990106002_B_00520_DressingWaterStatus,sensor observation
+6,Is every stage label either A or B?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990106002_B_00100_SlurryPH,synthetic observation
+6,Is every stage label either A or B?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990106002_B_00120_AvgRemovalRate,removal-rate observation
+6,Is every stage label either A or B?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990106003,wafer
+6,Is every stage label either A or B?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990106003_A_00540_CenterAirBagPressure,sensor observation
+6,Is every stage label either A or B?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990106003_A_00540_DressingWaterStatus,sensor observation
+6,Is every stage label either A or B?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990106003_A_00120_SlurryPH,synthetic observation
+6,Is every stage label either A or B?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990106003_A_00140_AvgRemovalRate,removal-rate observation
+7,Is every wafer ID unique?,violating_alternative,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990107001,shares its ID with the second wafer
+7,Is every wafer ID unique?,violating_alternative,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990107002,the changed node: carries the ID of the first wafer
+7,Is every wafer ID unique?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990107003,wafer with its own ID
+7,Is every wafer ID unique?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/machine_2,tool
+7,Is every wafer ID unique?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/chamber_4,chamber
+7,Is every wafer ID unique?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990107001,step
+7,Is every wafer ID unique?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990107001_B_00500_CenterAirBagPressure,sensor observation
+7,Is every wafer ID unique?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990107001_B_00500_DressingWaterStatus,sensor observation
+7,Is every wafer ID unique?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990107001_B_00080_SlurryPH,synthetic observation
+7,Is every wafer ID unique?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990107001_B_00100_AvgRemovalRate,removal-rate observation
+7,Is every wafer ID unique?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990107002,step
+7,Is every wafer ID unique?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990107002_B_00520_CenterAirBagPressure,sensor observation
+7,Is every wafer ID unique?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990107002_B_00520_DressingWaterStatus,sensor observation
+7,Is every wafer ID unique?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990107002_B_00100_SlurryPH,synthetic observation
+7,Is every wafer ID unique?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990107002_B_00120_AvgRemovalRate,removal-rate observation
+7,Is every wafer ID unique?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990107003,step
+7,Is every wafer ID unique?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990107003_B_00540_CenterAirBagPressure,sensor observation
+7,Is every wafer ID unique?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990107003_B_00540_DressingWaterStatus,sensor observation
+7,Is every wafer ID unique?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990107003_B_00120_SlurryPH,synthetic observation
+7,Is every wafer ID unique?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990107003_B_00140_AvgRemovalRate,removal-rate observation
+8,Does machineDataId equal the chamber number?,violating,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990108002_B_00520_CenterAirBagPressure,"machineDataId is 6, the chamber number is 5"
+8,Does machineDataId equal the chamber number?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990108001_B_00500_CenterAirBagPressure,sensor observation
+8,Does machineDataId equal the chamber number?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990108001_B_00500_DressingWaterStatus,sensor observation
+8,Does machineDataId equal the chamber number?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990108002_B_00520_DressingWaterStatus,sensor observation
+8,Does machineDataId equal the chamber number?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/chamber_5,chamber of the violating observation; a check written from the chamber side would name this node
+8,Does machineDataId equal the chamber number?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/machine_2,tool
+8,Does machineDataId equal the chamber number?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/chamber_4,chamber
+8,Does machineDataId equal the chamber number?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990108001,wafer
+8,Does machineDataId equal the chamber number?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990108001,step
+8,Does machineDataId equal the chamber number?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990108001_B_00080_SlurryPH,"synthetic observation; has no machineDataId, as in the real graph"
+8,Does machineDataId equal the chamber number?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990108001_B_00100_AvgRemovalRate,"removal-rate observation; has no machineDataId, as in the real graph"
+8,Does machineDataId equal the chamber number?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990108002,wafer
+8,Does machineDataId equal the chamber number?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990108002,step
+8,Does machineDataId equal the chamber number?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990108002_B_00100_SlurryPH,"synthetic observation; has no machineDataId, as in the real graph"
+8,Does machineDataId equal the chamber number?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990108002_B_00120_AvgRemovalRate,"removal-rate observation; has no machineDataId, as in the real graph"
+9,Is every average removal rate within 50–170 nm/min?,violating,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990109002_B_00120_AvgRemovalRate,320.5 nm/min
+9,Is every average removal rate within 50–170 nm/min?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990109001_B_00100_AvgRemovalRate,removal-rate observation
+9,Is every average removal rate within 50–170 nm/min?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/machine_2,tool
+9,Is every average removal rate within 50–170 nm/min?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/chamber_4,chamber
+9,Is every average removal rate within 50–170 nm/min?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990109001,wafer
+9,Is every average removal rate within 50–170 nm/min?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990109001,step
+9,Is every average removal rate within 50–170 nm/min?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990109001_B_00500_CenterAirBagPressure,sensor observation
+9,Is every average removal rate within 50–170 nm/min?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990109001_B_00500_DressingWaterStatus,sensor observation
+9,Is every average removal rate within 50–170 nm/min?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990109001_B_00080_SlurryPH,synthetic observation
+9,Is every average removal rate within 50–170 nm/min?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990109002,wafer
+9,Is every average removal rate within 50–170 nm/min?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990109002,step
+9,Is every average removal rate within 50–170 nm/min?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990109002_B_00520_CenterAirBagPressure,sensor observation
+9,Is every average removal rate within 50–170 nm/min?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990109002_B_00520_DressingWaterStatus,sensor observation
+9,Is every average removal rate within 50–170 nm/min?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990109002_B_00100_SlurryPH,synthetic observation
+10,Does any usage counter decrease within a step?,violating_alternative,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110002_B_00523_UsageOfBackingFilm,the changed node: counter falls from 3142.5 to 3117.5
+10,Does any usage counter decrease within a step?,violating_alternative,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110002_B_00522_UsageOfBackingFilm,last observation before the drop
+10,Does any usage counter decrease within a step?,violating_alternative,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110002_B_00520_UsageOfBackingFilm,earlier observation with a higher value than the last one
+10,Does any usage counter decrease within a step?,violating_alternative,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110002_B_00521_UsageOfBackingFilm,earlier observation with a higher value than the last one
+10,Does any usage counter decrease within a step?,violating_alternative,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990110002,step in which the counter falls
+10,Does any usage counter decrease within a step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990110001,step
+10,Does any usage counter decrease within a step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110001_B_00500_UsageOfBackingFilm,sensor observation
+10,Does any usage counter decrease within a step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110001_B_00501_UsageOfBackingFilm,sensor observation
+10,Does any usage counter decrease within a step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110001_B_00502_UsageOfBackingFilm,sensor observation
+10,Does any usage counter decrease within a step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110001_B_00503_UsageOfBackingFilm,sensor observation
+10,Does any usage counter decrease within a step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110001_B_00500_UsageOfDresser,sensor observation
+10,Does any usage counter decrease within a step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110001_B_00501_UsageOfDresser,sensor observation
+10,Does any usage counter decrease within a step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110001_B_00502_UsageOfDresser,sensor observation
+10,Does any usage counter decrease within a step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110001_B_00503_UsageOfDresser,sensor observation
+10,Does any usage counter decrease within a step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110002_B_00520_UsageOfDresser,sensor observation
+10,Does any usage counter decrease within a step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110002_B_00521_UsageOfDresser,sensor observation
+10,Does any usage counter decrease within a step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110002_B_00522_UsageOfDresser,sensor observation
+10,Does any usage counter decrease within a step?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110002_B_00523_UsageOfDresser,sensor observation
+10,Does any usage counter decrease within a step?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/machine_2,tool
+10,Does any usage counter decrease within a step?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/chamber_4,chamber
+10,Does any usage counter decrease within a step?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990110001,wafer
+10,Does any usage counter decrease within a step?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110001_B_00500_CenterAirBagPressure,sensor observation
+10,Does any usage counter decrease within a step?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110001_B_00500_DressingWaterStatus,sensor observation
+10,Does any usage counter decrease within a step?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110001_B_00080_SlurryPH,synthetic observation
+10,Does any usage counter decrease within a step?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110001_B_00100_AvgRemovalRate,removal-rate observation
+10,Does any usage counter decrease within a step?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990110002,wafer
+10,Does any usage counter decrease within a step?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110002_B_00520_CenterAirBagPressure,sensor observation
+10,Does any usage counter decrease within a step?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110002_B_00520_DressingWaterStatus,sensor observation
+10,Does any usage counter decrease within a step?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110002_B_00100_SlurryPH,synthetic observation
+10,Does any usage counter decrease within a step?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990110002_B_00120_AvgRemovalRate,removal-rate observation
+11,Is DressingWaterStatus only 0 or 1?,violating,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990111002_B_00520_DressingWaterStatus,value is 2.0
+11,Is DressingWaterStatus only 0 or 1?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990111001_B_00500_DressingWaterStatus,sensor observation
+11,Is DressingWaterStatus only 0 or 1?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990111001_B_00501_DressingWaterStatus,sensor observation
+11,Is DressingWaterStatus only 0 or 1?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990111002_B_00521_DressingWaterStatus,sensor observation
+11,Is DressingWaterStatus only 0 or 1?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/machine_2,tool
+11,Is DressingWaterStatus only 0 or 1?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/chamber_4,chamber
+11,Is DressingWaterStatus only 0 or 1?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990111001,wafer
+11,Is DressingWaterStatus only 0 or 1?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990111001,step
+11,Is DressingWaterStatus only 0 or 1?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990111001_B_00500_CenterAirBagPressure,sensor observation
+11,Is DressingWaterStatus only 0 or 1?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990111001_B_00080_SlurryPH,synthetic observation
+11,Is DressingWaterStatus only 0 or 1?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990111001_B_00100_AvgRemovalRate,removal-rate observation
+11,Is DressingWaterStatus only 0 or 1?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990111002,wafer
+11,Is DressingWaterStatus only 0 or 1?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990111002,step
+11,Is DressingWaterStatus only 0 or 1?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990111002_B_00520_CenterAirBagPressure,sensor observation
+11,Is DressingWaterStatus only 0 or 1?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990111002_B_00100_SlurryPH,synthetic observation
+11,Is DressingWaterStatus only 0 or 1?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990111002_B_00120_AvgRemovalRate,removal-rate observation
+12,Is every slurry pH value within 0–14?,violating,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990112002_B_00100_SlurryPH,pH 17.5
+12,Is every slurry pH value within 0–14?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990112001_B_00080_SlurryPH,synthetic observation
+12,Is every slurry pH value within 0–14?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/machine_2,tool
+12,Is every slurry pH value within 0–14?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/chamber_4,chamber
+12,Is every slurry pH value within 0–14?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990112001,wafer
+12,Is every slurry pH value within 0–14?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990112001,step
+12,Is every slurry pH value within 0–14?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990112001_B_00500_CenterAirBagPressure,sensor observation
+12,Is every slurry pH value within 0–14?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990112001_B_00500_DressingWaterStatus,sensor observation
+12,Is every slurry pH value within 0–14?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990112001_B_00100_AvgRemovalRate,removal-rate observation
+12,Is every slurry pH value within 0–14?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990112002,wafer
+12,Is every slurry pH value within 0–14?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990112002,step
+12,Is every slurry pH value within 0–14?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990112002_B_00520_CenterAirBagPressure,sensor observation
+12,Is every slurry pH value within 0–14?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990112002_B_00520_DressingWaterStatus,sensor observation
+12,Is every slurry pH value within 0–14?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990112002_B_00120_AvgRemovalRate,removal-rate observation
+13,Is every zeta potential value below −30 mV?,violating,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990113002_B_00100_ZetaPotential,-12.5 mV
+13,Is every zeta potential value below −30 mV?,correct,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990113001_B_00080_ZetaPotential,synthetic observation
+13,Is every zeta potential value below −30 mV?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/machine_2,tool
+13,Is every zeta potential value below −30 mV?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/chamber_4,chamber
+13,Is every zeta potential value below −30 mV?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990113001,wafer
+13,Is every zeta potential value below −30 mV?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990113001,step
+13,Is every zeta potential value below −30 mV?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990113001_B_00500_CenterAirBagPressure,sensor observation
+13,Is every zeta potential value below −30 mV?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990113001_B_00500_DressingWaterStatus,sensor observation
+13,Is every zeta potential value below −30 mV?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990113001_B_00080_SlurryPH,synthetic observation
+13,Is every zeta potential value below −30 mV?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990113001_B_00100_AvgRemovalRate,removal-rate observation
+13,Is every zeta potential value below −30 mV?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/wafer_990113002,wafer
+13,Is every zeta potential value below −30 mV?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/step_B_990113002,step
+13,Is every zeta potential value below −30 mV?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990113002_B_00520_CenterAirBagPressure,sensor observation
+13,Is every zeta potential value below −30 mV?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990113002_B_00520_DressingWaterStatus,sensor observation
+13,Is every zeta potential value below −30 mV?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990113002_B_00100_SlurryPH,synthetic observation
+13,Is every zeta potential value below −30 mV?,context,https://vsr.informatik.tu-chemnitz.de/ontologies/cmpo/instance/obs_990113002_B_00120_AvgRemovalRate,removal-rate observation

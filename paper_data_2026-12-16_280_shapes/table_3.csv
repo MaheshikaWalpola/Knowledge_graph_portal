@@ -1,0 +1,21 @@
+﻿question_number,question,violating_nodes,nodes_in_scope,shapes,agrees,misses,over-flags,vacuous,not evaluated,works_on_planted_violation
+1,Does every observation have exactly one sosa:observedProperty?,0,80619,14,14,0,0,0,0,14
+2,Is every observed property a declared cmpo:CMPParameter subclass?,0,80619,14,14,0,0,0,0,14
+3,Is every sosa:hasSimpleResult typed as xsd:float?,0,80619,14,14,0,0,0,0,14
+4,Does sosa:resultTime follow the same order as cmpo:rawTimestamp?,0,80195,14,0,0,0,2,12,10
+5,Does the observation's wafer equal the input wafer of its step?,0,80619,14,14,0,0,0,0,10
+6,Is every stage label either A or B?,0,424,14,14,0,0,0,0,14
+7,Is every wafer ID unique?,0,415,14,14,0,0,0,0,13
+8,Does machineDataId equal the chamber number?,0,69635,14,11,0,1,0,2,8
+9,Is every average removal rate within 50–170 nm/min?,0,424,14,14,0,0,0,0,14
+10,Does any usage counter decrease within a step?,0,21990,14,1,0,0,3,10,7
+11,Is DressingWaterStatus only 0 or 1?,0,3665,14,10,0,4,0,0,10
+12,Is every slurry pH value within 0–14?,0,528,14,13,0,1,0,0,13
+13,Is every zeta potential value below −30 mV?,0,528,14,11,0,2,0,1,11
+14,Does every observation carry a sosa:resultTime?,424,80619,14,14,0,0,0,0,
+15,Is every cleanroom temperature value within 21.5–22.5 °C?,154,528,14,14,0,0,0,0,
+16,Is every WaferToWaferUniformity observation attached to a cmpo:Lot?,528,528,14,12,1,0,1,0,
+17,Does the observation's tool match the step's executedOn tool?,11,80619,14,2,0,10,0,2,
+18,Is every chamber linked to its tool by cmpo:hasToolComponent?,6,6,14,14,0,0,0,0,
+19,Does every polishing step have its sensor time series?,413,424,14,1,11,2,0,0,
+20,"Is every RetainingRingPressure value at or below 1,000 psi?",2276,3665,14,14,0,0,0,0,

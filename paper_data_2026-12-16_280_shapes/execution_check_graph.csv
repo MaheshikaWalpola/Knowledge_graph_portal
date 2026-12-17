@@ -1,0 +1,198 @@
+﻿question_number,model_requested,outcome_on_real_graph,result,nodes_checked,flagged_in_study,flagged_per_focus_node,expected,focus_nodes,seconds,reason,generation_id
+2,gemma-4-26B-A4B-it-QAT-MLX-4bit,agrees,same,100,0,0,0,80619,6.0,,e1b996ba-3054-4134-b05c-e1ab8a8d46d9
+4,gemma-4-26B-A4B-it-QAT-MLX-4bit,vacuous,no focus node,0,0,,0,0,0.0,,f81d73dc-f445-4492-87e5-59cf4c508d82
+5,gemma-4-26B-A4B-it-QAT-MLX-4bit,agrees,same,100,0,0,0,80619,8.2,,0057ab16-6569-46f7-bada-4236b73fc849
+7,gemma-4-26B-A4B-it-QAT-MLX-4bit,agrees,standard execution fails,100,0,,0,415,0.0,All potentially pre-bound variables must be selected from a nested SELECT query. Don't forget to include variable `$this` in your SELECT arguments.,4080734f-cda1-4263-9202-b1ba540e878d
+8,gemma-4-26B-A4B-it-QAT-MLX-4bit,agrees,same,100,0,0,0,80619,7.9,,9dd37969-6394-43d8-bf29-965b81bb8550
+9,gemma-4-26B-A4B-it-QAT-MLX-4bit,agrees,same,100,0,0,0,80619,9.9,,c3f304e2-86f0-475f-8141-b8176581f639
+10,gemma-4-26B-A4B-it-QAT-MLX-4bit,vacuous,no focus node,0,0,,0,0,0.0,,98daf856-c5bf-4e11-831e-29a03e0a3ab3
+11,gemma-4-26B-A4B-it-QAT-MLX-4bit,over-flags,same,200,100,100,0,80619,16.6,,a3272fca-ba99-4ffc-98f9-88afdee4b85a
+12,gemma-4-26B-A4B-it-QAT-MLX-4bit,over-flags,same,200,100,100,0,80619,20.4,,4c902d5d-944b-452f-b54e-fb206b6fd21a
+13,gemma-4-26B-A4B-it-QAT-MLX-4bit,over-flags,same,200,100,100,0,80619,19.9,,e6fbdb69-41e5-4c3a-84f0-ff5924b75fe1
+15,gemma-4-26B-A4B-it-QAT-MLX-4bit,agrees,same,200,100,100,100,80619,16.5,,6a9aca5d-6bed-4805-beff-592034a52a0f
+16,gemma-4-26B-A4B-it-QAT-MLX-4bit,vacuous,no focus node,0,0,,0,0,0.0,,14ab2d93-2e31-4c8c-ad83-18d8eddcee3c
+17,gemma-4-26B-A4B-it-QAT-MLX-4bit,over-flags,same,200,100,100,0,80619,8.9,,0839e08d-c27f-4936-8529-0f5ce950d631
+19,gemma-4-26B-A4B-it-QAT-MLX-4bit,misses,same,100,0,0,99,424,0.6,,84b4fcfc-bf9d-437d-a6b0-61dd85e682e8
+20,gemma-4-26B-A4B-it-QAT-MLX-4bit,agrees,same,200,100,100,100,80619,5.2,,4dcc44ca-0409-44c5-b5b6-71307ef9148b
+2,anthropic/claude-opus-5-5,agrees,same,100,0,0,0,80619,2.3,,cbf96c7a-0e01-4216-adad-300ebf5a4e6d
+4,anthropic/claude-opus-5-5,not evaluated,stopped in the study,100,,0,0,80619,172.4,,e34ed229-21d0-4487-a03c-0acc39ee78a5
+5,anthropic/claude-opus-5-5,agrees,same,100,0,0,0,80619,5.4,,999d390e-04cb-46e7-8d7a-f52881fad534
+7,anthropic/claude-opus-5-5,agrees,same,100,0,0,0,415,1.0,,a9851882-705d-4d41-939f-c42b6068a9df
+8,anthropic/claude-opus-5-5,agrees,same,100,0,0,0,80619,4.8,,227144a5-0cdb-473f-a1ba-db90074298c8
+9,anthropic/claude-opus-5-5,agrees,same,100,0,0,0,80619,4.4,,24613c41-6b80-421f-8a3d-187eaa0b2950
+10,anthropic/claude-opus-5-5,not evaluated,stopped in the study,100,,0,0,80619,60.6,,a2d3bb0f-05ec-4ac4-83a5-eae28880dbdf
+11,anthropic/claude-opus-5-5,agrees,same,100,0,0,0,80619,5.3,,1a4b3a56-d22d-4f65-aa1e-4e86ae59dbb1
+12,anthropic/claude-opus-5-5,agrees,same,100,0,0,0,80619,4.2,,7356c05d-6ca3-46ff-a2a9-efa26b3ba5bf
+13,anthropic/claude-opus-5-5,agrees,same,100,0,0,0,80619,4.1,,17b7ff3a-13a9-4c2f-8ca0-0fdc5bd15add
+15,anthropic/claude-opus-5-5,agrees,same,200,100,100,100,80619,8.5,,50324c7f-c575-4283-bbaf-61ec7faaf6cc
+16,anthropic/claude-opus-5-5,agrees,same,200,100,100,100,80619,7.0,,9f8f4d00-c5dd-41f0-8ce1-94e172271124
+17,anthropic/claude-opus-5-5,over-flags,same,200,100,100,0,80619,7.3,,2a254df6-5523-4405-a317-adf0892d14cb
+20,anthropic/claude-opus-5-5,agrees,same,200,100,100,100,80619,7.9,,739d281a-52fe-44a3-972d-bd1e61ac0b0b
+2,anthropic/claude-opus-5-5,agrees,same,100,0,0,0,80619,3.5,,78644533-09b4-4f5a-be30-67bce76946d7
+4,anthropic/claude-opus-5-5,not evaluated,stopped in the study,100,,0,0,80619,118.6,,e5ca6440-6697-49b6-bbf0-5a8eea9d7d6a
+5,anthropic/claude-opus-5-5,agrees,same,100,0,0,0,80619,2.7,,692d1ce0-d05f-4327-8559-f57aedbd8f26
+7,anthropic/claude-opus-5-5,agrees,same,100,0,0,0,415,0.6,,ffbf548f-4de3-42da-8d6b-e5d4f5533d15
+8,anthropic/claude-opus-5-5,agrees,same,100,0,0,0,80619,2.6,,8b491600-8f06-4f91-9816-1242ad2cfc41
+9,anthropic/claude-opus-5-5,agrees,same,100,0,0,0,80619,2.7,,fa0ade8b-76e8-4f73-9d1f-715100b849e7
+10,anthropic/claude-opus-5-5,not evaluated,stopped in the study,100,,0,0,80619,49.8,,1ff6e8bc-a07a-4bd9-ac7a-99a2032d0376
+11,anthropic/claude-opus-5-5,agrees,same,100,0,0,0,80619,2.6,,6aea1165-d697-4d7f-8980-84dc31019689
+12,anthropic/claude-opus-5-5,agrees,same,100,0,0,0,80619,2.5,,5bb0eb38-708b-49bd-8086-7a0aae9ba9bc
+13,anthropic/claude-opus-5-5,agrees,same,100,0,0,0,80619,2.4,,6cf09bbd-b569-4b98-9394-51a2242dc6f6
+15,anthropic/claude-opus-5-5,agrees,same,200,100,100,100,80619,4.9,,fc4fabf2-d255-441d-bf46-638338c95366
+16,anthropic/claude-opus-5-5,agrees,same,200,100,100,100,80619,4.1,,e3a7d4d3-07a1-4f55-8862-e887c5a04ec2
+17,anthropic/claude-opus-5-5,over-flags,same,200,100,100,0,80619,5.2,,c92f10b3-f1d3-4292-8a5b-e3a50f7bdf19
+20,anthropic/claude-opus-5-5,agrees,same,200,100,100,100,80619,4.6,,9eb400a5-9f79-4e1a-8609-6d2f5e2cb588
+2,gemma-4-26B-A4B-it-QAT-MLX-4bit,agrees,same,100,0,0,0,80619,2.1,,25d8b27f-6908-43a3-891b-920fd3a33f23
+4,gemma-4-26B-A4B-it-QAT-MLX-4bit,vacuous,no focus node,0,0,,0,0,0.0,,efcb18ec-f708-4a4e-8883-f14b452f4f99
+5,gemma-4-26B-A4B-it-QAT-MLX-4bit,agrees,same,100,0,0,0,80619,5.2,,803388d4-0a03-4e2a-bd7a-b2e29c101163
+7,gemma-4-26B-A4B-it-QAT-MLX-4bit,agrees,same,100,0,0,0,415,0.7,,84e630a3-e7b3-4797-a815-63e139d56b89
+8,gemma-4-26B-A4B-it-QAT-MLX-4bit,agrees,same,100,0,0,0,80619,2.4,,a7a0789b-fcd4-493f-81b5-1e258cc90995
+9,gemma-4-26B-A4B-it-QAT-MLX-4bit,agrees,same,100,0,0,0,80619,2.9,,99f4d309-638e-45c4-8337-c671c9ae32c3
+10,gemma-4-26B-A4B-it-QAT-MLX-4bit,vacuous,no focus node,0,0,,0,0,0.0,,22d34170-c2ea-4205-a55f-fc03096c65e2
+11,gemma-4-26B-A4B-it-QAT-MLX-4bit,over-flags,same,200,100,100,0,80619,5.5,,cd9ae2c6-cf4f-41a7-b1e2-e1aa73a05780
+12,gemma-4-26B-A4B-it-QAT-MLX-4bit,agrees,same,100,0,0,0,80619,2.8,,1e53262e-db79-42f5-89dc-5e1a20a0535c
+13,gemma-4-26B-A4B-it-QAT-MLX-4bit,over-flags,same,200,100,100,0,80619,5.4,,e04330a0-b095-4ab9-9da9-7f99e6d00186
+15,gemma-4-26B-A4B-it-QAT-MLX-4bit,agrees,same,200,100,100,100,80619,5.0,,d19034aa-3614-49cc-ad7f-d64aecdb0044
+16,gemma-4-26B-A4B-it-QAT-MLX-4bit,agrees,same,200,100,100,100,80619,4.1,,c5b42aa0-e18e-4f2d-b3b9-03408a866d21
+17,gemma-4-26B-A4B-it-QAT-MLX-4bit,over-flags,same,200,100,100,0,80619,4.3,,0a61241e-fb9e-40b3-90e5-8ca409c646ab
+19,gemma-4-26B-A4B-it-QAT-MLX-4bit,misses,same,100,0,0,99,424,0.5,,333fdf68-11bf-4b9f-ace8-27a05f482d9a
+20,gemma-4-26B-A4B-it-QAT-MLX-4bit,agrees,same,200,100,100,100,80619,4.7,,6e801c92-8042-46e0-a387-c0231104e770
+2,openai/gpt-5.5,agrees,same,100,0,0,0,80619,2.1,,ab2c90a5-5046-4ae2-9f72-109f54ca3c20
+4,openai/gpt-5.5,not evaluated,stopped in the study,100,,0,0,80619,160.4,,8f328142-e086-4ab6-b441-fc6374d3368a
+5,openai/gpt-5.5,agrees,same,100,0,0,0,80619,2.2,,815946f0-92c8-409d-b1c4-7cc86e45145f
+7,openai/gpt-5.5,agrees,same,100,0,0,0,415,1.8,,4c235d1e-54c7-4e78-a8e1-8ea654307908
+8,openai/gpt-5.5,agrees,same,100,0,0,0,80619,2.4,,e42cd789-b86c-4fe1-8c93-6a3d02f95515
+9,openai/gpt-5.5,agrees,same,100,0,0,0,80619,2.7,,59289274-84a0-4757-9d35-9834c764da80
+10,openai/gpt-5.5,not evaluated,stopped in the study,100,,0,0,80619,35.6,,ed07b552-8f98-4a46-9eaa-9581ae92d17b
+11,openai/gpt-5.5,agrees,same,100,0,0,0,80619,2.5,,6727b8b6-adc0-4ed3-bc2d-147b3f23f277
+12,openai/gpt-5.5,agrees,same,100,0,0,0,80619,2.4,,686b4fc5-5ecf-4f85-a629-b7d4327b5ca8
+13,openai/gpt-5.5,agrees,same,100,0,0,0,80619,2.4,,195ca194-4a73-42c6-bf18-bf83888de542
+15,openai/gpt-5.5,agrees,same,200,100,100,100,80619,4.9,,0923ef1b-4afe-41c6-b49a-13b19b012dbd
+16,openai/gpt-5.5,agrees,same,200,100,100,100,80619,4.1,,926921e4-8fdc-4a8c-aff8-ead300096216
+17,openai/gpt-5.5,over-flags,same,200,100,100,0,80619,4.3,,ee9f437c-6514-430d-ac9c-07c261d316cf
+20,openai/gpt-5.5,agrees,same,200,100,100,100,80619,4.6,,970f872b-1e6a-4af2-9c2d-178ae5f51547
+2,Qwen3.6-35B-A3B-MLX-8bit,agrees,same,100,0,0,0,80619,2.1,,0837cb0b-cdc8-4a2f-8773-05c4370e3786
+4,Qwen3.6-35B-A3B-MLX-8bit,not evaluated,cannot be run,,,,,,,Its SPARQL query uses a prefix that is not declared for SPARQL (cmpo). Write full IRIs in angle brackets inside sh:select; Turtle @prefix lines do not,e8f5a4d6-c595-44f3-aa91-24b97cc85005
+5,Qwen3.6-35B-A3B-MLX-8bit,agrees,same,100,0,0,0,80619,2.2,,786da5d8-dcd9-489f-82e1-aa196ade98b9
+7,Qwen3.6-35B-A3B-MLX-8bit,agrees,same,100,0,0,0,415,1.1,,f424cb80-bd64-4f5d-8bd4-f7767d2b3764
+9,Qwen3.6-35B-A3B-MLX-8bit,agrees,same,100,0,0,0,80619,2.5,,065773c2-ef4d-4f93-866a-1dc4d2b29bc1
+10,Qwen3.6-35B-A3B-MLX-8bit,vacuous,no focus node,0,0,,0,0,0.0,,3ab79412-6474-4e59-a4ed-c97f6673738f
+11,Qwen3.6-35B-A3B-MLX-8bit,over-flags,same,200,100,100,0,80619,4.9,,f7bf5a1e-b19e-46da-b2bd-3b7c8abd0861
+12,Qwen3.6-35B-A3B-MLX-8bit,agrees,same,100,0,0,0,80619,2.5,,0ea833f3-5c0e-4336-939f-35a6e53bcc34
+13,Qwen3.6-35B-A3B-MLX-8bit,agrees,same,100,0,0,0,80619,2.4,,dd40bbb8-6a5b-40f4-ba5d-aba42bdf2aba
+15,Qwen3.6-35B-A3B-MLX-8bit,agrees,same,200,100,100,100,80619,4.9,,60f7ec2d-57c6-44e5-bb86-80795173a373
+16,Qwen3.6-35B-A3B-MLX-8bit,agrees,same,200,100,100,100,80619,4.3,,bf6dd4b6-1414-4637-8ee8-5e97c2e5b4f2
+17,Qwen3.6-35B-A3B-MLX-8bit,not evaluated,cannot be run,,,,,,,Its SPARQL query uses a prefix that is not declared for SPARQL (cmpo). Write full IRIs in angle brackets inside sh:select; Turtle @prefix lines do not,3eee7707-4c75-4acb-bf02-e96b87581bef
+19,Qwen3.6-35B-A3B-MLX-8bit,over-flags,same,100,100,100,99,424,0.5,,00cab90a-b011-4242-8d1e-daf9eeebcb15
+20,Qwen3.6-35B-A3B-MLX-8bit,agrees,same,200,100,100,100,80619,4.6,,85e6469d-6c91-4291-a343-21aa984093de
+2,anthropic/claude-sonnet-5-5,agrees,same,100,0,0,0,80619,2.1,,734ca7c4-ea00-4399-bdd5-cf83d8a7c486
+4,anthropic/claude-sonnet-5-5,not evaluated,stopped in the study,100,,0,0,80619,105.6,,5b4fdb1b-a395-4ce0-8749-7dea875e863c
+5,anthropic/claude-sonnet-5-5,agrees,same,100,0,0,0,80619,4.4,,fdf9a01d-240d-4be0-b6fa-2015a0d3024a
+7,anthropic/claude-sonnet-5-5,agrees,same,100,0,0,0,415,0.5,,fe0ef077-c27c-41ce-8539-d25985030c17
+8,anthropic/claude-sonnet-5-5,agrees,same,100,0,0,0,80619,2.3,,cb9071aa-567a-4314-a657-dc9daf06dd62
+9,anthropic/claude-sonnet-5-5,agrees,same,100,0,0,0,80619,2.5,,78ddf7c2-75d3-4619-80a8-6d03db401297
+10,anthropic/claude-sonnet-5-5,not evaluated,stopped in the study,100,,0,0,80619,23.5,,3302e33b-d031-460d-8c8a-d2751cccd062
+11,anthropic/claude-sonnet-5-5,agrees,same,100,0,0,0,80619,2.8,,420d566c-c475-46f1-aa0c-73d08330b77b
+12,anthropic/claude-sonnet-5-5,agrees,same,100,0,0,0,80619,2.6,,02aa3134-3e7b-4eb0-b9d4-0c5900042ea0
+13,anthropic/claude-sonnet-5-5,agrees,same,100,0,0,0,80619,2.3,,01d92580-ae3c-47f1-8e3d-81b5e39b373d
+15,anthropic/claude-sonnet-5-5,agrees,same,200,100,100,100,80619,4.7,,4aa7dafa-5297-4757-b479-2d03bef7ebab
+16,anthropic/claude-sonnet-5-5,agrees,same,200,100,100,100,80619,4.0,,acfc7877-4db5-49d7-9b6e-66fa8de055bd
+17,anthropic/claude-sonnet-5-5,over-flags,same,200,100,100,0,80619,4.3,,4d982dbd-4fda-4bdb-9333-cfd90927059b
+20,anthropic/claude-sonnet-5-5,agrees,same,200,100,100,100,80619,4.5,,e5a4f6ea-a984-464b-82c6-9d6e969ce665
+2,anthropic/claude-haiku-5-5,agrees,same,100,0,0,0,80619,2.1,,5bfa716d-6d70-49b4-b099-dc1cca27093e
+4,anthropic/claude-haiku-5-5,not evaluated,stopped in the study,100,,0,0,80619,153.3,,ff186891-10ab-4578-bb9b-0b5501f5bf53
+5,anthropic/claude-haiku-5-5,agrees,same,100,0,0,0,80619,2.1,,84d5c9a8-f01c-4333-8fcf-64fbfc7c6c9f
+7,anthropic/claude-haiku-5-5,agrees,same,100,0,0,0,415,0.5,,9da418dc-c149-4196-81d5-ba3b456a67b3
+8,anthropic/claude-haiku-5-5,agrees,same,100,0,0,0,80619,2.3,,c15294da-7e62-48a8-848c-8c571f5f05c5
+9,anthropic/claude-haiku-5-5,agrees,same,100,0,0,0,80619,2.6,,fbb980c3-e920-424d-aee2-5b594793a1c1
+10,anthropic/claude-haiku-5-5,agrees,same,100,0,0,0,424,0.9,,920098d7-5a65-47d5-83ae-b9d04755b163
+11,anthropic/claude-haiku-5-5,agrees,same,100,0,0,0,80619,2.6,,4f6db6d1-14e1-476b-97a0-2dbef28e2cb4
+12,anthropic/claude-haiku-5-5,agrees,same,100,0,0,0,80619,2.4,,2576803a-696b-4ea1-b3d4-7e1ad1c05c63
+13,anthropic/claude-haiku-5-5,agrees,same,100,0,0,0,80619,2.4,,bb8714db-86ff-4510-bf79-b30bc3321c6a
+15,anthropic/claude-haiku-5-5,agrees,same,200,100,100,100,80619,4.8,,457d9079-4de7-4921-9a2c-8bf0959c05d4
+16,anthropic/claude-haiku-5-5,misses,same,100,0,0,1,80619,2.1,,50994da2-fb9c-4456-aa6c-7877d7aa2661
+17,anthropic/claude-haiku-5-5,over-flags,same,200,100,100,0,80619,4.1,,c21856be-bbc6-411d-a549-7bd00c87a641
+20,anthropic/claude-haiku-5-5,agrees,same,200,100,100,100,80619,4.2,,0b8a1ba2-2bfb-410f-86f7-06734cc69120
+2,openai/gpt-5.5,agrees,same,100,0,0,0,80619,2.0,,934415e3-b62e-42fe-8b33-64e963ed5d73
+4,openai/gpt-5.5,not evaluated,stopped in the study,100,,24,0,80619,193.5,,5491b134-7e9c-4717-880a-969df61daf47
+5,openai/gpt-5.5,agrees,same,100,0,0,0,80619,2.2,,08471b9b-81b8-47db-8176-ad66332171bd
+7,openai/gpt-5.5,agrees,same,100,0,0,0,415,0.6,,f4650acf-f9fa-45b0-abdf-476ee207d216
+8,openai/gpt-5.5,agrees,same,100,0,0,0,80619,2.2,,4ccf66e9-784f-4fc6-bfb5-b3cd2d96eb24
+9,openai/gpt-5.5,agrees,same,100,0,0,0,80619,2.5,,012703d5-5fef-447b-8eca-bc081a72094c
+10,openai/gpt-5.5,not evaluated,stopped in the study,100,,0,0,80619,6.1,,daf51484-7de3-4b9a-bcc4-4ba71023788a
+11,openai/gpt-5.5,agrees,same,100,0,0,0,80619,2.5,,94305bb1-c48f-431d-bb61-c3a9af0578c4
+12,openai/gpt-5.5,agrees,same,100,0,0,0,80619,2.5,,512a6b10-d533-4f7e-af83-19cc563a812e
+13,openai/gpt-5.5,agrees,same,100,0,0,0,80619,2.4,,5a924c33-726c-46fb-adb7-765f3482791d
+15,openai/gpt-5.5,agrees,same,200,100,100,100,80619,5.0,,e6eadb69-5b5b-4873-8c46-8bef5cf4d30a
+16,openai/gpt-5.5,agrees,same,200,100,100,100,80619,4.0,,eab20a57-31b9-4b07-aba9-c764d03d7119
+17,openai/gpt-5.5,agrees,same,111,11,11,11,80619,2.3,,5f628fc8-4f7b-4171-8eee-f05ba52d0aee
+20,openai/gpt-5.5,agrees,same,200,100,100,100,80619,5.1,,c2438555-7ed0-4359-8493-cfbaa08a0643
+2,Qwen3.6-35B-A3B-MLX-8bit,agrees,same,100,0,0,0,80619,2.1,,3a9082c7-c2a8-485a-a70b-589ed38434f1
+4,Qwen3.6-35B-A3B-MLX-8bit,not evaluated,cannot be run,,,,,,,Its SPARQL query uses a prefix that is not declared for SPARQL (cmpo). Write full IRIs in angle brackets inside sh:select; Turtle @prefix lines do not,ca5c62e1-2640-444c-aa2f-5029738ce03d
+5,Qwen3.6-35B-A3B-MLX-8bit,agrees,same,100,0,0,0,80619,2.2,,d2b34384-57d7-4a8b-bb8a-f861edbb7bd2
+7,Qwen3.6-35B-A3B-MLX-8bit,agrees,same,100,0,0,0,415,1.1,,02426788-242a-4540-b96a-0bc565014148
+9,Qwen3.6-35B-A3B-MLX-8bit,agrees,same,100,0,0,0,80619,2.5,,a11c895d-a24c-4e14-b4d0-f67d4d3bb4c5
+10,Qwen3.6-35B-A3B-MLX-8bit,not evaluated,cannot be run,,,,,,,not valid Turtle: Quote expected in string at ^ in onent> ?component . ^                #   ,89f2ed0e-d706-4f97-89d0-cbcc4ae0e410
+11,Qwen3.6-35B-A3B-MLX-8bit,over-flags,same,200,100,100,0,80619,5.0,,db164c39-aa68-420a-9eec-8cad1f7bd9d0
+12,Qwen3.6-35B-A3B-MLX-8bit,agrees,same,100,0,0,0,80619,2.5,,b775e4cc-2811-4cf4-a581-90c4d4729aee
+13,Qwen3.6-35B-A3B-MLX-8bit,agrees,same,100,0,0,0,80619,5.1,,8ae15177-fa09-4620-b387-ed4157b65227
+15,Qwen3.6-35B-A3B-MLX-8bit,agrees,same,200,100,100,100,80619,4.9,,ec4a098c-b159-481e-9b7b-576f8988b8b3
+16,Qwen3.6-35B-A3B-MLX-8bit,agrees,same,200,100,100,100,80619,4.4,,599358a7-5f97-4052-af58-eaff25b44374
+17,Qwen3.6-35B-A3B-MLX-8bit,not evaluated,cannot be run,,,,,,,Its SPARQL query uses a prefix that is not declared for SPARQL (cmpo). Write full IRIs in angle brackets inside sh:select; Turtle @prefix lines do not,43bcfb60-0851-4dfd-9fd9-ed56e98a1d2c
+19,Qwen3.6-35B-A3B-MLX-8bit,over-flags,same,100,100,100,99,424,0.5,,6b87a746-518c-4f1b-9a82-bda9c1ec4857
+20,Qwen3.6-35B-A3B-MLX-8bit,agrees,same,200,100,100,100,80619,4.7,,6b7c7d9d-ce9d-4018-97ac-d668df7f5b16
+2,anthropic/claude-sonnet-5-5,agrees,same,100,0,0,0,80619,2.1,,c111fdb0-bbd6-49e6-aef5-e25ab00a2237
+4,anthropic/claude-sonnet-5-5,not evaluated,stopped in the study,100,,0,0,80619,11.3,,2159fbf1-71fd-4170-875a-eb21fae57e75
+5,anthropic/claude-sonnet-5-5,agrees,same,100,0,0,0,80619,2.5,,bbb00521-9936-426c-92a3-f8f40542be1c
+7,anthropic/claude-sonnet-5-5,agrees,same,100,0,0,0,415,0.6,,b6b7b8d2-6f69-4346-94e0-c8a6231ab6a1
+8,anthropic/claude-sonnet-5-5,agrees,same,100,0,0,0,80619,2.2,,f8861eed-3252-4568-bdf1-3a4d74212eb5
+9,anthropic/claude-sonnet-5-5,agrees,same,100,0,0,0,80619,2.5,,0778248f-677d-48a8-812e-bff1984dacef
+10,anthropic/claude-sonnet-5-5,not evaluated,stopped in the study,100,,0,0,80619,23.6,,efecb00d-67bc-44e7-9254-34508ffd18ff
+11,anthropic/claude-sonnet-5-5,agrees,same,100,0,0,0,80619,2.7,,68b58e5f-c037-4f5f-8c58-f75c12b6840e
+12,anthropic/claude-sonnet-5-5,agrees,same,100,0,0,0,80619,2.5,,a85dfa0f-883c-4bc5-a7fc-1f96e4b79a5f
+13,anthropic/claude-sonnet-5-5,agrees,same,100,0,0,0,80619,2.4,,9f870826-c66a-4eff-a85d-4a0d78dbb104
+15,anthropic/claude-sonnet-5-5,agrees,same,200,100,100,100,80619,4.9,,feebdbf2-438a-4bda-9412-a1394c4e30f2
+16,anthropic/claude-sonnet-5-5,agrees,same,200,100,100,100,80619,4.1,,cfdc7dfc-b345-4c2b-9bab-0ae9e969b6e8
+17,anthropic/claude-sonnet-5-5,agrees,same,111,11,11,11,80619,2.3,,d20d89b6-06ed-4cce-90c7-40dd41f6e60d
+20,anthropic/claude-sonnet-5-5,agrees,same,200,100,100,100,80619,5.0,,4ce2b7ac-4e56-40c7-8f52-39e7db7a6c3f
+2,anthropic/claude-haiku-5-5,agrees,same,100,0,0,0,80619,2.3,,755749b8-3c88-4da1-8776-140cfb407536
+4,anthropic/claude-haiku-5-5,not evaluated,stopped in the study,100,,0,0,80619,159.1,,1a9414b8-24e8-4356-b6f1-432146b1b8c1
+5,anthropic/claude-haiku-5-5,agrees,same,100,0,0,0,80619,2.1,,cac0cc2a-3662-4145-a9a4-232bcd88ccfd
+7,anthropic/claude-haiku-5-5,agrees,same,100,0,0,0,415,0.7,,262bc0f2-1b48-451b-980a-8dfa16347aca
+8,anthropic/claude-haiku-5-5,agrees,same,100,0,0,0,80619,2.4,,adb61aad-d3f8-48f2-af69-e113c310eda2
+9,anthropic/claude-haiku-5-5,agrees,same,100,0,0,0,80619,2.3,,8367e763-2f09-48fd-b5ef-694d25f9cfa2
+10,anthropic/claude-haiku-5-5,not evaluated,cannot be run,,,,,,,"not valid Turtle: at line 24 of <>: Bad syntax (']' expected) at ^ in: ""...b'r != $this && ?t1 < ?t2 && ?c2 < ?c1 )\n            }""""""\n   ",c9f698e8-2273-4f8c-8495-cc93587f9a7d
+11,anthropic/claude-haiku-5-5,agrees,same,100,0,0,0,80619,2.6,,ef69be89-a213-4f5d-91eb-ad3aaa1cad07
+12,anthropic/claude-haiku-5-5,agrees,same,100,0,0,0,80619,2.5,,a344aa4d-4b28-4774-afd7-f06a8f933c5c
+13,anthropic/claude-haiku-5-5,agrees,same,100,0,0,0,80619,2.4,,0da050ad-b3e4-4237-992e-d553c1672888
+15,anthropic/claude-haiku-5-5,agrees,same,200,100,100,100,80619,4.9,,ea61eec5-6730-4535-926d-af75bbd4b498
+16,anthropic/claude-haiku-5-5,agrees,same,200,100,100,100,80619,4.3,,11f7a850-c485-4bef-b1d7-b54660011e5f
+17,anthropic/claude-haiku-5-5,over-flags,same,200,100,100,0,80619,4.2,,bce7088a-851b-45b4-8ae2-8b79eaad0aad
+19,anthropic/claude-haiku-5-5,misses,same,100,0,0,99,424,99.4,,76627f85-e397-4cd4-96fb-3d22308e365d
+20,anthropic/claude-haiku-5-5,agrees,same,200,100,100,100,80619,4.2,,da0a0249-62c4-4625-85b5-6da0ccccc535
+2,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,agrees,same,100,0,0,0,80619,2.1,,3d9dc8f6-06c0-4eaf-9fa3-724a50ac6b9c
+4,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,not evaluated,stopped in the study,100,,0,0,80619,112.9,,417f746a-dadc-4a48-848f-45a0e6de34f7
+5,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,agrees,same,100,0,0,0,80619,2.2,,a94fb0a1-9674-4e7b-87a9-7e08940d5d5c
+7,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,agrees,same,100,0,0,0,415,0.6,,dbe2a415-75c5-4f6d-8f67-48c115ace631
+8,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,over-flags,same,200,100,100,0,80619,5.0,,3647fb43-776a-4738-880a-e072432e1ff9
+9,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,agrees,same,100,0,0,0,80619,2.5,,ea41304b-b1aa-4dd1-9fa2-3aaa837d50a6
+10,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,not evaluated,stopped in the study,100,,0,0,80619,6.1,,31bace8f-ea7c-487f-a696-c57155516f5f
+11,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,agrees,same,100,0,0,0,80619,2.5,,e3748740-4282-4d2d-bc1b-0f56b257c46a
+12,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,agrees,same,100,0,0,0,80619,2.5,,3b372e4e-262c-412a-9aa7-144184c9388b
+15,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,agrees,same,200,100,100,100,80619,7.5,,f8891983-30f7-4eb8-8306-6bfa15fda3dc
+16,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,agrees,same,200,100,100,100,80619,4.2,,b5388c5f-e7f6-47ce-b91a-b89eb6119ff8
+17,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,over-flags,same,200,100,100,0,80619,4.3,,052204a1-5616-43c3-8e25-c6520ac8f53e
+20,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,agrees,same,200,100,100,100,80619,4.7,,083841f8-54d1-4930-9870-8fcfdf4afb63
+2,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,agrees,same,100,0,0,0,80619,2.1,,a4fe2e3b-12fb-4eef-8b7f-a922cd4297b0
+4,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,not evaluated,stopped in the study,100,,0,0,80619,159.2,,c7085867-4c3c-4b48-b07a-d25912332fc7
+5,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,agrees,same,100,0,0,0,80619,3.3,,104ecb58-9f2c-4ba7-9cd9-1e21dbbcf9ed
+7,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,agrees,standard execution fails,100,0,,0,415,0.0,All potentially pre-bound variables must be selected from a nested SELECT query. Don't forget to include variable `$this` in your SELECT arguments.,d923ca26-6afc-43b9-86ff-18282a2d6440
+8,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,agrees,same,100,0,0,0,80619,2.3,,943ca3b3-567d-4cd8-a526-f1a78b0d678a
+9,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,agrees,same,100,0,0,0,80619,2.5,,1681decf-63a3-4210-938f-d8df5591e3be
+11,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,agrees,same,100,0,0,0,80619,2.6,,ec3e89e1-a260-4f55-a1df-da4fb0f4ecc9
+12,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,agrees,same,100,0,0,0,80619,2.5,,1cf35876-c366-4ac9-85c6-635d27444f41
+13,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,agrees,same,100,0,0,0,80619,2.5,,267ac06f-67c8-4ab4-847c-e7a789bd8f9f
+15,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,agrees,same,200,100,100,100,80619,5.3,,8b83171e-3c0d-48a2-a88c-9ec3245d7f5c
+16,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,agrees,same,200,100,100,100,80619,4.2,,d943ffda-fdde-4d50-8ebf-28602f2d0983
+17,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,over-flags,same,200,100,100,0,80619,4.3,,c5aa024a-62e6-4be2-a55f-7bab0dae1e70
+20,DeepSeek-V4.1-Flash-1017-oQ4e-mtp,agrees,same,200,100,100,100,80619,4.7,,d8400309-1cb0-479c-84c3-19edc7e0d388
